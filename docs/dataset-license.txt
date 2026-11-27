@@ -1,0 +1,12 @@
+CRA component terms
+
+Project-authored task instructions, output schemas and benchmark specifications
+are provided under the Apache License 2.0 in licenses/Apache-2.0.txt.
+
+Paper-derived numerical reference annotations are attributed by each case's DOI.
+They are provided for benchmark comparison; this collection does not relicense
+the underlying publications or grant rights to their text, figures or tables.
+Consult the publication linked by the DOI for its applicable terms.
+
+Paper PDFs, full text, images and MIMIC-IV patient records are not distributed.
+MIMIC-IV access and use remain subject to its own terms.

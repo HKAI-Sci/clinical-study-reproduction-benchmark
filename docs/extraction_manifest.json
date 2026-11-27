@@ -1,0 +1,121 @@
+{
+  "source_commit": "efb22fef5dca0624266f3f4301c26a50fd7d5d5a",
+  "files": [
+    {
+      "source": "src/mimic_agent/data_builder/staged/stage1_policy.py",
+      "target": "src/cra_evaluator/engine/staged/stage1_policy.py",
+      "source_sha256": "1017ef41f71a677061e9959298ddcfd293c34f5376e75a27d8ed487375655359",
+      "sha256": "de54f3b64b991e636e31c14e4f8c88d48b1873d8bae8ddf1adb6b92b765d9773"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_header.py",
+      "target": "src/cra_evaluator/engine/staged/table_header.py",
+      "source_sha256": "fb46ba693b1a00259d2acde772212120f995a76b73b16b44c265625555295faa",
+      "sha256": "fb46ba693b1a00259d2acde772212120f995a76b73b16b44c265625555295faa"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_published_alignment.py",
+      "target": "src/cra_evaluator/engine/staged/table_published_alignment.py",
+      "source_sha256": "0bfbc2e8d6c58fee21d86b54b0969f8b7819b0baa2fc254dbc964c5b7ba471b4",
+      "sha256": "0bfbc2e8d6c58fee21d86b54b0969f8b7819b0baa2fc254dbc964c5b7ba471b4"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_published_alignment_results.py",
+      "target": "src/cra_evaluator/engine/staged/table_published_alignment_results.py",
+      "source_sha256": "eb22d4639af5c5b5bff1ada872c276a86265e39deea74551fa90c1aea4268555",
+      "sha256": "eb22d4639af5c5b5bff1ada872c276a86265e39deea74551fa90c1aea4268555"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_published_reference.py",
+      "target": "src/cra_evaluator/engine/staged/table_published_reference.py",
+      "source_sha256": "796da2cf2dfc1bf8e7160b5d229e3a0ff9f6a1faa61b0d9c4d23d6170176b537",
+      "sha256": "796da2cf2dfc1bf8e7160b5d229e3a0ff9f6a1faa61b0d9c4d23d6170176b537"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_spec.py",
+      "target": "src/cra_evaluator/engine/staged/table_spec.py",
+      "source_sha256": "e72ff67f4c1ea7425aa562ced06ae7bcb965557fd9dfab35e32c7a438f1089c5",
+      "sha256": "e72ff67f4c1ea7425aa562ced06ae7bcb965557fd9dfab35e32c7a438f1089c5"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_validation.py",
+      "target": "src/cra_evaluator/engine/staged/table_validation.py",
+      "source_sha256": "5dfdfa3768fafb6e13a1859e97b7c03851e92027688aa867062548d5b6a6cc5d",
+      "sha256": "5dfdfa3768fafb6e13a1859e97b7c03851e92027688aa867062548d5b6a6cc5d"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_validation_artifacts.py",
+      "target": "src/cra_evaluator/engine/staged/table_validation_artifacts.py",
+      "source_sha256": "746b0eef636b87464909319c43491c7bd3816769b98d814583c713a586c2623f",
+      "sha256": "746b0eef636b87464909319c43491c7bd3816769b98d814583c713a586c2623f"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_validation_dataset.py",
+      "target": "src/cra_evaluator/engine/staged/table_validation_dataset.py",
+      "source_sha256": "97e12a931fe475d99cc57baee2c54ceb6aece078e4334d8c5de8a3a4cef7cd2f",
+      "sha256": "97e12a931fe475d99cc57baee2c54ceb6aece078e4334d8c5de8a3a4cef7cd2f"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_validation_grouping.py",
+      "target": "src/cra_evaluator/engine/staged/table_validation_grouping.py",
+      "source_sha256": "4411e44eb464ea5259fcc1758f918326a66844210ec5111b9238709c39749e83",
+      "sha256": "4411e44eb464ea5259fcc1758f918326a66844210ec5111b9238709c39749e83"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_validation_helpers.py",
+      "target": "src/cra_evaluator/engine/staged/table_validation_helpers.py",
+      "source_sha256": "cd8f2d627b9b4705d9df529bad8041b01e928a2e16f5ab68cad46eb1db1f7e86",
+      "sha256": "cd8f2d627b9b4705d9df529bad8041b01e928a2e16f5ab68cad46eb1db1f7e86"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_validation_recompute.py",
+      "target": "src/cra_evaluator/engine/staged/table_validation_recompute.py",
+      "source_sha256": "8e48111554282134b3d60d2b7133aed4f449e36265b756e997709de54087a813",
+      "sha256": "8e48111554282134b3d60d2b7133aed4f449e36265b756e997709de54087a813"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/table_validation_stats.py",
+      "target": "src/cra_evaluator/engine/staged/table_validation_stats.py",
+      "source_sha256": "832a7dd0d1a15faefbaeab629c9294ce674e8be50c7c1e00851b05b40dd98307",
+      "sha256": "832a7dd0d1a15faefbaeab629c9294ce674e8be50c7c1e00851b05b40dd98307"
+    },
+    {
+      "source": "src/mimic_agent/data_builder/staged/validation_tester.py",
+      "target": "src/cra_evaluator/engine/staged/validation_tester.py",
+      "source_sha256": "b7b5cd25a7a4395ef8f5cc145d397aa40a490980ff5f25acdec59d5cb767bff6",
+      "sha256": "fe2778683775fc6d8ea4f31d777e583d4b6dbf19971f823533fa61e7ecb732a5"
+    },
+    {
+      "source": "src/mimic_agent/benchmark/cohort_variable_alignment.py",
+      "target": "src/cra_evaluator/engine/alignment.py",
+      "source_sha256": "a70efa8013fd4d87e9182eac67d1428207d015714d3e55520fb41cb6e3199a2c",
+      "sha256": "a70efa8013fd4d87e9182eac67d1428207d015714d3e55520fb41cb6e3199a2c"
+    },
+    {
+      "source": "scripts/benchmark/score_submission.py",
+      "target": "src/cra_evaluator/engine/scoring.py",
+      "source_sha256": "81ccfa6603b60f258200358e529ea5f5ad2b25005b40a374f3a0b93fdf7db436",
+      "sha256": "5dc813410ae0598a762e2cb5af6f1b47f23298d660b32fc899ce3ec32d046348"
+    },
+    {
+      "source": "scripts/benchmark/multidim_metrics.py",
+      "target": "src/cra_evaluator/engine/metrics.py",
+      "source_sha256": "00937ad660fe78ed54e68b30a16cec3538c573123f9255d20a63542bc93db8f3",
+      "sha256": "57269571c3bc7070a9d90320dd841f9a495b05d023a707275e97fc94c78faed2"
+    },
+    {
+      "source": "scripts/benchmark/rescore_multidim.py",
+      "target": "src/cra_evaluator/engine/reference.py",
+      "source_sha256": "7b6fe26d8effaa8f7891595cef08077d01b35cacf4c804818eac974fa6eac1cd",
+      "sha256": "78af8edebf8e9bec4f26034f697576fd20ad182f60daafefc085b50bf95fd4a4"
+    }
+  ],
+  "demographic_catalog_sha256": "72143f9185a062f53bc65295f45b29f8b775b94a4d8c5a9bc7f07b3cce35fbbc",
+  "adaptations": [
+    "Package-relative imports and a CLI-independent scoring entry point.",
+    "Offline demographic domains from the original registry catalog; no database adapter dependency.",
+    "Read the same explicitly declared reference in both validation and feature denominator enumeration.",
+    "Use neutral metrics payload names; omit legacy score readers and internal release comments.",
+    "Fail explicitly if the required offline demographic registry is unavailable."
+  ]
+}

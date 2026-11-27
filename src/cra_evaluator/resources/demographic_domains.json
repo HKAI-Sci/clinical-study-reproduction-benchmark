@@ -1,0 +1,472 @@
+{
+  "gender": [
+    {
+      "value": "F",
+      "labels": [
+        "female",
+        "women",
+        "woman",
+        "f"
+      ]
+    },
+    {
+      "value": "M",
+      "labels": [
+        "male",
+        "men",
+        "man",
+        "m"
+      ]
+    }
+  ],
+  "sex": [
+    {
+      "value": "F",
+      "labels": [
+        "female",
+        "women",
+        "woman",
+        "f"
+      ]
+    },
+    {
+      "value": "M",
+      "labels": [
+        "male",
+        "men",
+        "man",
+        "m"
+      ]
+    }
+  ],
+  "female": [
+    {
+      "value": "F",
+      "labels": [
+        "female",
+        "women",
+        "woman",
+        "f"
+      ]
+    },
+    {
+      "value": "M",
+      "labels": [
+        "male",
+        "men",
+        "man",
+        "m"
+      ]
+    }
+  ],
+  "male": [
+    {
+      "value": "F",
+      "labels": [
+        "female",
+        "women",
+        "woman",
+        "f"
+      ]
+    },
+    {
+      "value": "M",
+      "labels": [
+        "male",
+        "men",
+        "man",
+        "m"
+      ]
+    }
+  ],
+  "race": [
+    {
+      "value": "WHITE",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "WHITE - OTHER EUROPEAN",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "WHITE - RUSSIAN",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "WHITE - EASTERN EUROPEAN",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "WHITE - BRAZILIAN",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "BLACK/AFRICAN AMERICAN",
+      "labels": [
+        "black",
+        "black or african american"
+      ]
+    },
+    {
+      "value": "BLACK/AFRICAN",
+      "labels": [
+        "black",
+        "black or african american"
+      ]
+    },
+    {
+      "value": "BLACK/CARIBBEAN ISLAND",
+      "labels": [
+        "black",
+        "black or african american"
+      ]
+    },
+    {
+      "value": "BLACK/CAPE VERDEAN",
+      "labels": [
+        "black",
+        "black or african american"
+      ]
+    },
+    {
+      "value": "ASIAN",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "ASIAN - CHINESE",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "ASIAN - SOUTH EAST ASIAN",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "ASIAN - ASIAN INDIAN",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "ASIAN - KOREAN",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "HISPANIC OR LATINO",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - PUERTO RICAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - DOMINICAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - GUATEMALAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - MEXICAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - CENTRAL AMERICAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - CUBAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - SALVADORAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - COLUMBIAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "AMERICAN INDIAN/ALASKA NATIVE",
+      "labels": [
+        "american indian/alaska native"
+      ]
+    },
+    {
+      "value": "NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER",
+      "labels": [
+        "native hawaiian or other pacific islander"
+      ]
+    },
+    {
+      "value": "PORTUGUESE",
+      "labels": [
+        "portuguese"
+      ]
+    },
+    {
+      "value": "OTHER",
+      "labels": [
+        "other"
+      ]
+    },
+    {
+      "value": "UNKNOWN",
+      "labels": [
+        "unknown"
+      ]
+    },
+    {
+      "value": "UNABLE TO OBTAIN",
+      "labels": [
+        "unable to obtain"
+      ]
+    },
+    {
+      "value": "PATIENT DECLINED TO ANSWER",
+      "labels": [
+        "patient declined to answer"
+      ]
+    }
+  ],
+  "ethnicity": [
+    {
+      "value": "WHITE",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "WHITE - OTHER EUROPEAN",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "WHITE - RUSSIAN",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "WHITE - EASTERN EUROPEAN",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "WHITE - BRAZILIAN",
+      "labels": [
+        "white"
+      ]
+    },
+    {
+      "value": "BLACK/AFRICAN AMERICAN",
+      "labels": [
+        "black",
+        "black or african american"
+      ]
+    },
+    {
+      "value": "BLACK/AFRICAN",
+      "labels": [
+        "black",
+        "black or african american"
+      ]
+    },
+    {
+      "value": "BLACK/CARIBBEAN ISLAND",
+      "labels": [
+        "black",
+        "black or african american"
+      ]
+    },
+    {
+      "value": "BLACK/CAPE VERDEAN",
+      "labels": [
+        "black",
+        "black or african american"
+      ]
+    },
+    {
+      "value": "ASIAN",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "ASIAN - CHINESE",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "ASIAN - SOUTH EAST ASIAN",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "ASIAN - ASIAN INDIAN",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "ASIAN - KOREAN",
+      "labels": [
+        "asian"
+      ]
+    },
+    {
+      "value": "HISPANIC OR LATINO",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - PUERTO RICAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - DOMINICAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - GUATEMALAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - MEXICAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - CENTRAL AMERICAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - CUBAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - SALVADORAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "HISPANIC/LATINO - COLUMBIAN",
+      "labels": [
+        "hispanic or latino",
+        "hispanic/latino"
+      ]
+    },
+    {
+      "value": "AMERICAN INDIAN/ALASKA NATIVE",
+      "labels": [
+        "american indian/alaska native"
+      ]
+    },
+    {
+      "value": "NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER",
+      "labels": [
+        "native hawaiian or other pacific islander"
+      ]
+    },
+    {
+      "value": "PORTUGUESE",
+      "labels": [
+        "portuguese"
+      ]
+    },
+    {
+      "value": "OTHER",
+      "labels": [
+        "other"
+      ]
+    },
+    {
+      "value": "UNKNOWN",
+      "labels": [
+        "unknown"
+      ]
+    },
+    {
+      "value": "UNABLE TO OBTAIN",
+      "labels": [
+        "unable to obtain"
+      ]
+    },
+    {
+      "value": "PATIENT DECLINED TO ANSWER",
+      "labels": [
+        "patient declined to answer"
+      ]
+    }
+  ]
+}

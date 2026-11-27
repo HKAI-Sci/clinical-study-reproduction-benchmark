@@ -1,0 +1,59 @@
+# CRA evaluator
+
+Prepare one of the 18 CRA paper-based tasks, run your own agent, and score its
+patient-level cohort CSV. No model API or database is needed by the evaluator.
+The agent needs its own authorized MIMIC-IV access and retrieves the paper via DOI.
+
+## Install and get the benchmark
+
+This repository is currently private. Repository access is required to clone it.
+
+```bash
+git clone --branch benchmark-evaluator --single-branch git@github.com:BKZhao/cra-benchmark.git cra-evaluator
+cd cra-evaluator
+python3.12 -m venv .venv
+.venv/bin/pip install -c requirements.lock .
+git clone https://huggingface.co/datasets/bingkzhao/CRA ../CRA
+.venv/bin/cra-eval validate --dataset ../CRA
+.venv/bin/cra-eval list --dataset ../CRA
+```
+
+The dataset contains tasks, output schemas and scorer-only numerical annotations.
+It does not contain paper PDFs, full text, clinical records, or historical scores.
+
+## Run your agent and score it
+
+```bash
+.venv/bin/cra-eval prepare --dataset ../CRA --case acag-cirrhosis --workspace workspaces/acag-cirrhosis
+# Run your agent in workspaces/acag-cirrhosis, following question.md.
+# It writes outputs/final_cohort.csv using agent_inputs/output_schema.json.
+.venv/bin/cra-eval score --dataset ../CRA --case acag-cirrhosis \
+  --submission workspaces/acag-cirrhosis/outputs/final_cohort.csv \
+  --output results/acag-cirrhosis
+```
+
+Use a fresh workspace/output directory for each run. Expose only the prepared
+workspace and authorized data/tools to the agent. `prepare` copies no scoring
+reference, but does not sandbox your agent: enforce isolation in your runner.
+The evaluator runs locally; submissions and reports can contain patient data and
+should remain in your authorized environment.
+
+Each CSV row is a cohort member with nonblank, unique
+`subject_id,hadm_id,stay_id` keys and the case's required variable columns. Missing
+measurements remain empty, never fabricated. The report is `cohort_score.json`:
+`total_score` is 0–100, the Table 1 feature F1 after the Stage 1 cohort gate.
+Details are in [the scoring contract](docs/scoring.md).
+
+## Check the installation
+
+```bash
+.venv/bin/cra-eval selftest --dataset ../CRA --output tmp/selftest
+.venv/bin/pip install -c requirements.lock '.[test]'
+.venv/bin/python -m pytest -q
+```
+
+`selftest` prepares and scores synthetic submissions for every case. Its numbers
+are installation checks, not agent performance. Tests also cover a correct
+synthetic answer, a wrong feature and a failed cohort gate.
+
+[Maintainer documentation](docs/README.md)
