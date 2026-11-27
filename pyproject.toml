@@ -11,6 +11,11 @@ requires-python = ">=3.11,<3.13"
 license = "Apache-2.0"
 dependencies = ["numpy>=1.26,<2", "pandas>=2,<3", "scipy>=1.10,<2"]
 
+[project.urls]
+Repository = "https://github.com/BKZhao/cra-benchmark-evaluator"
+Documentation = "https://github.com/BKZhao/cra-benchmark-evaluator/blob/main/README.md"
+Dataset = "https://huggingface.co/datasets/bingkzhao/CRA"
+
 [project.optional-dependencies]
 test = ["pytest>=8,<9"]
 

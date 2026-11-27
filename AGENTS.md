@@ -1,5 +1,6 @@
 # CRA evaluator
 
+- Canonical repository: `BKZhao/cra-benchmark-evaluator`, default branch `main`.
 - Owner: `src/cra_evaluator` prepares tasks and scores local CSV submissions.
 - `engine/` is the extracted deterministic scorer. Preserve scoring semantics;
   provenance is in `docs/extraction_manifest.json`.

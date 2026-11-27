@@ -1,19 +1,22 @@
-# CRA evaluator
+# CRA benchmark evaluator
 
-Prepare one of the 18 CRA paper-based tasks, run your own agent, and score its
-patient-level cohort CSV. No model API or database is needed by the evaluator.
+Prepare one of the 18 tasks in the [CRA dataset](https://huggingface.co/datasets/bingkzhao/CRA),
+run your own agent, and score its patient-level cohort CSV.
+No model API or database is needed by the evaluator.
 The agent needs its own authorized MIMIC-IV access and retrieves the paper via DOI.
 
 ## Install and get the benchmark
 
-This repository is currently private. Repository access is required to clone it.
+This repository is currently private. Repository access and configured SSH keys
+are required for the clone commands below. The default `main` branch contains the
+complete standalone evaluator, tests and packaging tools.
 
 ```bash
-git clone --branch benchmark-evaluator --single-branch git@github.com:BKZhao/cra-benchmark.git cra-evaluator
-cd cra-evaluator
+git clone git@github.com:BKZhao/cra-benchmark-evaluator.git
+cd cra-benchmark-evaluator
 python3.12 -m venv .venv
 .venv/bin/pip install -c requirements.lock .
-git clone https://huggingface.co/datasets/bingkzhao/CRA ../CRA
+git clone git@hf.co:datasets/bingkzhao/CRA ../CRA
 .venv/bin/cra-eval validate --dataset ../CRA
 .venv/bin/cra-eval list --dataset ../CRA
 ```

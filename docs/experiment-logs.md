@@ -49,8 +49,9 @@ its actual run and file; a case-level label alone is insufficient.
 | Opus CRA | 54 | Stage artifacts | [Download](archives/opus_cra.tar.gz) |
 
 This directory has its own `SHA256SUMS`. Check the downloaded appendix with
-`sha256sum -c SHA256SUMS` from this directory. The evaluator repository also
-provides `scripts/verify_experiment_logs.py` to verify all members and run links.
+`sha256sum -c SHA256SUMS` from this directory. The evaluator repository also provides
+[`scripts/verify_experiment_logs.py`](https://github.com/BKZhao/cra-benchmark-evaluator/blob/main/scripts/verify_experiment_logs.py)
+to verify all members and run links.
 These optional files are not listed in the benchmark's root `SHA256SUMS`;
 evaluation works without downloading them.
 

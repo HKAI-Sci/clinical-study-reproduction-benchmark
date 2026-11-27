@@ -16,8 +16,8 @@ Data card 只说明任务、输入、
 已授权的 MIMIC-IV 数据；`score` 对其输出 CSV 完成对齐和两阶段评分；`selftest`
 用合成数据验证安装与全流程。评分参考和提交数据保留在评测方环境。
 
-GitHub 使用已确认 private 的 BKZhao/cra-benchmark，独立 benchmark-evaluator
-分支的文件树只包含评测代码。现有开发仓库保持原用途。
+GitHub 使用 private 仓库 `BKZhao/cra-benchmark-evaluator`，默认 `main` 分支包含
+完整评测代码、测试、打包工具和文档。现有 CRA 开发仓库保持原用途。
 
 验证：18 个 DOI 与病例集合；规范移动参考路径、移除非执行说明，语义及数值不变；旧/新
 评分器在相同合成提交上的分数一致；合成正确/错误提交的评分区别；安装后的 CLI；
