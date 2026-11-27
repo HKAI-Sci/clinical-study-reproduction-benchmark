@@ -122,7 +122,8 @@ def build(source: Path, output: Path) -> None:
     shutil.copyfile(REPOSITORY / "docs/dataset-license.txt", output / "LICENSE")
     (output / "licenses").mkdir()
     shutil.copyfile(REPOSITORY / "LICENSE", output / "licenses/Apache-2.0.txt")
-    (output / ".gitattributes").write_text("* text=auto\n", encoding="utf-8")
+    # Checksums cover exact bytes, including CSV line endings on every platform.
+    (output / ".gitattributes").write_text("* -text\n", encoding="utf-8")
     (output / "SHA256SUMS").write_text("".join(
         f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(output).as_posix()}\n"
         for path in sorted(output.rglob("*")) if path.is_file()

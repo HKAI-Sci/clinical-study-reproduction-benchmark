@@ -6,8 +6,9 @@ DOI-only package. These checks use synthetic data, not live agents or MIMIC quer
 Validated on 2026-11-27 with Python 3.12.3 and the versions in
 [`requirements.lock`](../requirements.lock):
 
-- `python -m pytest -q`: 6 passed. Covers correct score 100, wrong feature score 0,
-  cohort-count gate, duplicate keys, checksum tampering and agent-visible files.
+- `python -m pytest -q`: 7 passed. Covers correct score 100, wrong feature score 0,
+  cohort-count gate, duplicate keys, checksum tampering, agent-visible files and
+  exporting/cloning 18 synthetic tasks through Git with newline conversion enabled.
 - `cra-eval validate`: 18 distinct cases with verified checksums and reference bindings.
 - `cra-eval selftest`: all 18 tasks prepared and scored from synthetic submissions.
 - Hugging Face `datasets` loads the `cases` configuration as 18 test examples.
