@@ -9,6 +9,7 @@ workspaces, deterministic score reports and a validated 18-case dataset package.
 - [Verification evidence](verification.md): installation, tests and extraction parity.
 - [Release boundaries and verification](plans/benchmark-release.md).
 - [Dataset card source](dataset-card.md) and [component terms](dataset-license.txt).
+- [Experiment evidence appendix](experiment-logs.md): separate run/artifact provenance.
 
 Build the dataset into a fresh directory:
 
@@ -22,3 +23,15 @@ The builder preserves reference CSV bytes and scoring semantics, removes
 non-executable `gaps`/`uncertainty_notes` metadata, and relocates the reference
 under `scoring_inputs/reference/`. Questions and schemas are the agent interface;
 reference annotations remain in the evaluator environment.
+
+Attach an already-audited sanitized log export separately:
+
+```bash
+python scripts/attach_experiment_logs.py --source /path/to/sanitized-export --dataset tmp/dataset
+python scripts/verify_experiment_logs.py --dataset tmp/dataset
+```
+
+The attachment command does not sanitize raw logs. Preserve the source archives
+privately and verify their file hashes against the published member manifests.
+The appendix has its own checksums; removing it must not affect task loading,
+workspace preparation or scoring. Keep the dataset viewer limited to `cases`.

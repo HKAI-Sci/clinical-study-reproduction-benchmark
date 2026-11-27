@@ -1,6 +1,7 @@
 CRA component terms
 
-Project-authored task instructions, output schemas and benchmark specifications
+Project-authored task instructions, output schemas, benchmark specifications
+and released experiment records
 are provided under the Apache License 2.0 in licenses/Apache-2.0.txt.
 
 Paper-derived numerical reference annotations are attributed by each case's DOI.

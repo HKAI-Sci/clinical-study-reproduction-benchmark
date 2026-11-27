@@ -20,6 +20,8 @@ git clone https://huggingface.co/datasets/bingkzhao/CRA ../CRA
 
 The dataset contains tasks, output schemas and scorer-only numerical annotations.
 It does not contain paper PDFs, full text, clinical records, or historical scores.
+The separate `experiment_logs/` appendix provides sanitized evidence of the paper's
+recorded runs. It is optional for evaluation and must not be exposed to your agent.
 
 ## Run your agent and score it
 

@@ -35,3 +35,6 @@ tasks = load_dataset("bingkzhao/CRA", "cases", split="test")
 ```
 
 Download the complete repository for scoring; the viewer exposes the 18-task catalog.
+
+[Experiment logs](experiment_logs/README.md) are a separate, optional appendix for
+tracing the paper's recorded runs. They are not evaluation inputs or answers.
