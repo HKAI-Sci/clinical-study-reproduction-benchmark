@@ -59,10 +59,29 @@ evaluation works without downloading them.
 
 The published files are sanitized copies of retained experiment artifacts, not
 unmodified raw transcripts. Source archives already omitted some clinical records;
-this export additionally removes credentials, private endpoints/paths, patient
-identifiers, database/tool response payloads and internal release labels. Paper
-PDFs, copied paper inputs and patient-level tables are excluded. Model identifiers
-and run/attempt numbers are retained as experimental provenance.
+this export additionally removes credentials, private endpoints, paths and
+configuration, patient identifiers, date-shifted patient dates, remarks about
+individual patients, database/tool response payloads and the encrypted signatures
+attached to model reasoning blocks. Paper PDFs, copied paper inputs and
+patient-level tables are excluded. Internal campaign labels are replaced by the
+arm identifier, and internal lists of excluded candidate studies are emptied. Model
+identifiers and run/attempt numbers are retained as experimental provenance. Agent
+prompts are retained verbatim apart from private paths.
+
+A redacted value is replaced in place by a marker, so event order and JSON structure
+are preserved. In text files a patient-level marker replaces the whole line; in JSON
+a marker replaces the whole string value that contained the redacted text.
+
+| Marker | Replaces |
+|---|---|
+| `[REDACTED: patient-level content]` | patient identifiers, date-shifted patient dates and remarks about individual patients |
+| `[REDACTED: patient-level rows]` | tool results that returned patient-level rows |
+| `[REDACTED: tool response payload]` | other database and tool output |
+| `[REDACTED: private configuration]` | connection, credential, endpoint and runtime configuration values |
+| `[REDACTED: encrypted signature]` | encrypted signatures of model reasoning (thinking) blocks |
+| `<REDACTED>` | credentials written inline in agent code |
+| `<MODEL_API_ENDPOINT>` | private model endpoints |
+| `<LOCAL_PATH>/name` | absolute private paths; only the final path component is kept |
 
 The manifest reports redactions, excluded file categories and unreadable source
 artifacts. One malformed optional JSON artifact and five empty source artifacts
