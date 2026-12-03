@@ -19,7 +19,8 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 CHANGES = (
     "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; "
     "labels and values were extracted from the published table by a language model, "
-    "audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    "audited, and reformatted as CSV; all other columns (subgroup columns, p-values "
+    "and any others) are omitted."
 )
 # Crossref lists one entry per content version; the version of record governs reuse.
 VERSION_PREFERENCE = ("vor", "unspecified", "am", "tdm")

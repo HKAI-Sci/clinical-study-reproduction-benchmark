@@ -85,7 +85,8 @@ benchmark/exam_questions/<case_id>/
 **The scoring answers are `table1.csv` and `table1_spec.json`.** They contain the
 numerical targets and interpretation rules used by the evaluator. `table1.csv`
 holds only the label and whole-cohort columns of the article's Table 1, the
-published values the scorer compares; subgroup columns and p-values are omitted.
+published values the scorer compares; all other columns (subgroup columns,
+p-values and any others) are omitted.
 `SOURCE.md` gives the article's citation, licence and the changes made, and the
 root [SOURCES.md](SOURCES.md) lists all 18. The answers are not a gold
 patient-level cohort, a reference SQL solution or an agent trajectory.

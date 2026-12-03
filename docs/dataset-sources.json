@@ -31,7 +31,7 @@
           "start": "2025-09-12"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "acag-hf",
@@ -73,7 +73,7 @@
           "start": "2026-01-01"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "bar-sic",
@@ -102,7 +102,7 @@
           "start": "2026-04-10"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "cmi-pah",
@@ -140,7 +140,7 @@
           "start": "2026-08-13"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "easix-chf",
@@ -170,7 +170,7 @@
           "start": "2026-03-20"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "epvs-saaki",
@@ -208,7 +208,7 @@
           "start": "2025-11-14"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "hfrs-stroke",
@@ -243,7 +243,7 @@
           "start": "2026-07-14"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "hgi-hemstroke",
@@ -276,7 +276,7 @@
           "start": "2026-05-15"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "ibd-vte",
@@ -312,7 +312,7 @@
           "start": "2025-11-20"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "lok-cad",
@@ -344,7 +344,7 @@
           "start": "2026-09-30"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "npar-takotsubo",
@@ -381,7 +381,7 @@
           "start": "2026-07-20"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "paofio2-arf-sepsis",
@@ -414,7 +414,7 @@
           "start": "2026-04-24"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "piv-pancreatitis",
@@ -446,7 +446,7 @@
           "start": "2026-02-03"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "ptar-gib",
@@ -482,7 +482,7 @@
           "start": "2025-08-11"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "rpr-arf",
@@ -518,7 +518,7 @@
           "start": "2025-09-30"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "sae-prediction",
@@ -550,7 +550,7 @@
           "start": "2025-04-17"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "shr-strokesepsis",
@@ -582,7 +582,7 @@
           "start": "2026-01-23"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     },
     {
       "case_id": "vasoactive-shock",
@@ -613,7 +613,7 @@
           "start": "2025-10-31"
         }
       ],
-      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; all other columns (subgroup columns, p-values and any others) are omitted."
     }
   ]
 }
