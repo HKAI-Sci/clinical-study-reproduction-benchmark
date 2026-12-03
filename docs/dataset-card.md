@@ -66,11 +66,16 @@ benchmark/exam_questions/<case_id>/
   scoring_inputs/
     paper_config/table1_spec.json
     reference/table1.csv
+    reference/SOURCE.md
 ```
 
 **The scoring answers are `table1.csv` and `table1_spec.json`.** They contain the
-numerical targets and interpretation rules used by the evaluator. They are not
-a gold patient-level cohort, a reference SQL solution or an agent trajectory.
+numerical targets and interpretation rules used by the evaluator. `table1.csv`
+holds only the label and whole-cohort columns of the article's Table 1, the
+published values the scorer compares; subgroup columns and p-values are omitted.
+`SOURCE.md` gives the article's citation, licence and the changes made, and the
+root [SOURCES.md](SOURCES.md) lists all 18. The answers are not a gold
+patient-level cohort, a reference SQL solution or an agent trajectory.
 The root `SHA256SUMS` verifies the task package. Paper PDFs, full text, figures
 and MIMIC-IV patient records are not distributed.
 
@@ -94,9 +99,9 @@ Run your agent in the prepared workspace. Follow its `question.md` and
 `agent_inputs/output_schema.json`. Each CSV row represents a cohort member, with
 unique `subject_id,hadm_id,stay_id` keys and the declared variable and grouping
 columns. `subject_id` is required on every row; `hadm_id` and `stay_id` may be
-blank where the study's unit of analysis does not define them. Continuous values are numeric; categorical per-level variables
-use 0/1 indicators. Leave unavailable measurements empty rather than fabricating
-records or values.
+blank where the study's unit of analysis does not define them. Continuous values
+are numeric; categorical per-level variables use 0/1 indicators. Leave
+unavailable measurements empty rather than fabricating records or values.
 
 After the agent finishes, freeze the submission and score it:
 
@@ -182,7 +187,9 @@ installation and scoring behavior; their scores are not agent benchmark results.
 
 ## Terms
 
-See [component terms](LICENSE). Project-authored tasks, schemas, specifications
-and released experiment records use Apache-2.0. Paper-derived numerical
-annotations are attributed by DOI; the release does not relicense the underlying
-publications. Paper access and MIMIC-IV use remain subject to their own terms.
+See [component terms](LICENSE). The code and task scaffolding (task instructions,
+output schemas, scoring specifications) and the released experiment records use
+Apache-2.0. The published reference values are facts reported in the cited
+articles; they are not under Apache-2.0 and are reproduced with attribution
+under each article's own licence, listed in [SOURCES.md](SOURCES.md). Paper
+access and MIMIC-IV use remain subject to their own terms.

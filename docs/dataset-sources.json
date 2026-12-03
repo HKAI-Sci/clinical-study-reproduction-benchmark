@@ -1,0 +1,619 @@
+{
+  "source": "Crossref REST API, https://api.crossref.org/works/<doi>",
+  "retrieved": "2026-12-03",
+  "cases": [
+    {
+      "case_id": "acag-cirrhosis",
+      "doi": "10.1371/journal.pone.0332490",
+      "doi_url": "https://doi.org/10.1371/journal.pone.0332490",
+      "title": "Albumin-corrected anion gap as a predictive marker for mortality in critically Ill cirrhosis patients: an analysis based on the MIMIC-IV database",
+      "authors": [
+        "Ce Xu",
+        "Guangdong Wang",
+        "Min Zhang",
+        "Lihong Lv",
+        "Mengyuan Chen",
+        "Xingyi Yang"
+      ],
+      "journal": "PLOS One",
+      "year": 2025,
+      "volume": "20",
+      "issue": "9",
+      "pages": "e0332490",
+      "publisher": "Public Library of Science (PLoS)",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "http://creativecommons.org/licenses/by/4.0/",
+          "content_version": "vor",
+          "start": "2025-09-12"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "acag-hf",
+      "doi": "10.1155/cdr/9362170",
+      "doi_url": "https://doi.org/10.1155/cdr/9362170",
+      "title": "Association Between Albumin‐Corrected Anion Gap and Mortality in ICU Patients With Acute Heart Failure: A MIMIC‐IV Cohort Study",
+      "authors": [
+        "Huijuan Pu",
+        "Guoping Zhao",
+        "Yumin Wang",
+        "Ni An",
+        "Yan Liu",
+        "Chenyang Li",
+        "Xiuli Zhang",
+        "Jie Liu",
+        "Wanling Wu",
+        "Hong Zhu",
+        "Lei Li",
+        "Defeng Pan"
+      ],
+      "journal": "Cardiovascular Therapeutics",
+      "year": 2026,
+      "volume": "2026",
+      "issue": "1",
+      "pages": "9362170",
+      "publisher": "Wiley",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "content_version": "vor",
+          "start": "2026-04-20"
+        },
+        {
+          "url": "http://doi.wiley.com/10.1002/tdm_license_1.1",
+          "content_version": "tdm",
+          "start": "2026-01-01"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "bar-sic",
+      "doi": "10.1097/MD.0000000000048296",
+      "doi_url": "https://doi.org/10.1097/MD.0000000000048296",
+      "title": "Association of blood urea nitrogen to serum albumin ratio with mortality in ICU patients with sepsis-induced coagulopathy: A Retrospective Cohort Study from MIMIC-IV database",
+      "authors": [
+        "Mei Li",
+        "Huibo Wang",
+        "Hua Wang",
+        "Zhaojun Xu"
+      ],
+      "journal": "Medicine",
+      "year": 2026,
+      "volume": "105",
+      "issue": "15",
+      "pages": "e48296",
+      "publisher": "Ovid Technologies (Wolters Kluwer Health)",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "license_content_version": "unspecified",
+      "crossref_license_entries": [
+        {
+          "url": "http://creativecommons.org/licenses/by/4.0/",
+          "content_version": "unspecified",
+          "start": "2026-04-10"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "cmi-pah",
+      "doi": "10.1038/s41598-026-56432-6",
+      "doi_url": "https://doi.org/10.1038/s41598-026-56432-6",
+      "title": "Association between a composite metabolic index and mortality in critically ill patients with pulmonary hypertension: a retrospective cohort study",
+      "authors": [
+        "Xiao-Jun Xiang",
+        "Dong-Yu Ma",
+        "Meng-Yang Liu",
+        "Li Ma",
+        "Xiao-Long Sun",
+        "Jian-Feng Li",
+        "Wen-Bo Zhang",
+        "Ping Xie"
+      ],
+      "journal": "Scientific Reports",
+      "year": 2026,
+      "volume": "16",
+      "issue": "1",
+      "pages": "25223",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0",
+          "content_version": "tdm",
+          "start": "2026-06-03"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0",
+          "content_version": "vor",
+          "start": "2026-08-13"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "easix-chf",
+      "doi": "10.1097/MD.0000000000047988",
+      "doi_url": "https://doi.org/10.1097/MD.0000000000047988",
+      "title": "Association of the Endothelial Activation and Stress Index (EASIX) with short-term mortality in critically ill patients with congestive heart failure: A retrospective cohort study from the MIMIC database",
+      "authors": [
+        "Xiao Dong",
+        "Yingxiu Huang",
+        "Ming Hu",
+        "Peng Zhen",
+        "Xinzhen Li"
+      ],
+      "journal": "Medicine",
+      "year": 2026,
+      "volume": "105",
+      "issue": "12",
+      "pages": "e47988",
+      "publisher": "Ovid Technologies (Wolters Kluwer Health)",
+      "license": "CC BY-NC 4.0",
+      "license_url": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "license_content_version": "unspecified",
+      "crossref_license_entries": [
+        {
+          "url": "http://creativecommons.org/licenses/by-nc/4.0/",
+          "content_version": "unspecified",
+          "start": "2026-03-20"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "epvs-saaki",
+      "doi": "10.1080/0886022X.2025.2586382",
+      "doi_url": "https://doi.org/10.1080/0886022X.2025.2586382",
+      "title": "Association between estimated plasma volume status and risk of sepsis-associated acute kidney Injury: a retrospective cohort study using the MIMIC-IV database",
+      "authors": [
+        "Yifeng Chen",
+        "Mingkun Yang",
+        "Yanwen Lu",
+        "Xindian Pan",
+        "Xiaofeng Zhang",
+        "Shenghui Miao",
+        "Jing Yan",
+        "Weihang Hu"
+      ],
+      "journal": "Renal Failure",
+      "year": 2025,
+      "volume": "47",
+      "issue": "1",
+      "pages": "2586382",
+      "publisher": "Informa UK Limited",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "http://creativecommons.org/licenses/by/4.0/",
+          "content_version": "vor",
+          "start": "2025-11-14"
+        },
+        {
+          "url": "https://doi.org/10.1080/policies-text-data-mining",
+          "content_version": "tdm",
+          "start": "2025-11-14"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "hfrs-stroke",
+      "doi": "10.1186/s12877-026-07624-2",
+      "doi_url": "https://doi.org/10.1186/s12877-026-07624-2",
+      "title": "The predictive value of the hospital frailty risk score for 28-day mortality in older critically ill patients with acute ischemic stroke",
+      "authors": [
+        "Sen Zhang",
+        "Chang Liu",
+        "Shoudao Shi",
+        "Nan Chen",
+        "Liansheng Ma"
+      ],
+      "journal": "BMC Geriatrics",
+      "year": 2026,
+      "volume": "26",
+      "issue": "1",
+      "pages": "952",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "tdm",
+          "start": "2026-05-21"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "vor",
+          "start": "2026-07-14"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "hgi-hemstroke",
+      "doi": "10.1097/MD.0000000000048867",
+      "doi_url": "https://doi.org/10.1097/MD.0000000000048867",
+      "title": "Prognostic value of the hemoglobin glycation index in critically ill patients with hemorrhagic stroke: A retrospective cohort study using MIMIC-IV",
+      "authors": [
+        "Li Zeng",
+        "Chao Deng",
+        "Xiaobo Wu",
+        "Yixing Zhang",
+        "Peng Liao",
+        "Baowei Gen",
+        "Rudan Zhang",
+        "Wenfeng Xiao"
+      ],
+      "journal": "Medicine",
+      "year": 2026,
+      "volume": "105",
+      "issue": "20",
+      "pages": "e48867",
+      "publisher": "Ovid Technologies (Wolters Kluwer Health)",
+      "license": "CC BY-NC 4.0",
+      "license_url": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "license_content_version": "unspecified",
+      "crossref_license_entries": [
+        {
+          "url": "http://creativecommons.org/licenses/by-nc/4.0/",
+          "content_version": "unspecified",
+          "start": "2026-05-15"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "ibd-vte",
+      "doi": "10.1186/s12876-025-04449-y",
+      "doi_url": "https://doi.org/10.1186/s12876-025-04449-y",
+      "title": "Impact of venous thromboembolism on mortality in hospitalized patients with inflammatory bowel disease: analysis of the MIMIC-IV database, 2008 to 2022",
+      "authors": [
+        "Kuang-Te Wang",
+        "Min-I Su",
+        "Wei-Ru Chiou",
+        "Chuan-Lei Chao",
+        "Yi-Fan Huang",
+        "Chun-Han Cheng"
+      ],
+      "journal": "BMC Gastroenterology",
+      "year": 2025,
+      "volume": "25",
+      "issue": "1",
+      "pages": "825",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "tdm",
+          "start": "2025-11-20"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "vor",
+          "start": "2025-11-20"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "lok-cad",
+      "doi": "10.1186/s12872-026-06194-w",
+      "doi_url": "https://doi.org/10.1186/s12872-026-06194-w",
+      "title": "Association of Lok index with all-cause mortality among critically ill patients suffering from coronary artery disease: a cohort study based on MIMIC database",
+      "authors": [
+        "Tao Yang",
+        "Shaning Yang"
+      ],
+      "journal": "BMC Cardiovascular Disorders",
+      "year": 2026,
+      "volume": "26",
+      "issue": "1",
+      "pages": "852",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "tdm",
+          "start": "2026-07-07"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "vor",
+          "start": "2026-09-30"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "npar-takotsubo",
+      "doi": "10.1186/s12872-026-06024-z",
+      "doi_url": "https://doi.org/10.1186/s12872-026-06024-z",
+      "title": "Association between neutrophil percentage to albumin ratio and mortality in takotsubo syndrome patients: analysis of the MIMIC-IV database",
+      "authors": [
+        "Chongzhe Pei",
+        "Kuan Yang",
+        "Xin Ding",
+        "Hongshi Li",
+        "Li Xue",
+        "Hongmei Zheng",
+        "Heng Cai"
+      ],
+      "journal": "BMC Cardiovascular Disorders",
+      "year": 2026,
+      "volume": "26",
+      "issue": "1",
+      "pages": "620",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "tdm",
+          "start": "2026-05-25"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "vor",
+          "start": "2026-07-20"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "paofio2-arf-sepsis",
+      "doi": "10.1186/s12890-026-04191-5",
+      "doi_url": "https://doi.org/10.1186/s12890-026-04191-5",
+      "title": "Association between PaO2/FiO2 trajectories and survival outcomes in patients with sepsis-associated acute respiratory failure under invasive mechanical ventilation: a retrospective cohort analysis based on MIMIC-IV database",
+      "authors": [
+        "Ruiqi Qin",
+        "Xingchen Gao",
+        "Jing He"
+      ],
+      "journal": "BMC Pulmonary Medicine",
+      "year": 2026,
+      "volume": "26",
+      "issue": "1",
+      "pages": "191",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "tdm",
+          "start": "2026-03-17"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "vor",
+          "start": "2026-04-24"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "piv-pancreatitis",
+      "doi": "10.1186/s12876-025-04521-7",
+      "doi_url": "https://doi.org/10.1186/s12876-025-04521-7",
+      "title": "Association between pan-immune-inflammation and in-hospital mortality in critically ill patients with acute pancreatitis: a cohort study from the MIMIC-IV database",
+      "authors": [
+        "Fei Zhang",
+        "Weijuan Hu"
+      ],
+      "journal": "BMC Gastroenterology",
+      "year": 2026,
+      "volume": "26",
+      "issue": "1",
+      "pages": "92",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "tdm",
+          "start": "2026-01-05"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "vor",
+          "start": "2026-02-03"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "ptar-gib",
+      "doi": "10.1186/s12876-025-04179-1",
+      "doi_url": "https://doi.org/10.1186/s12876-025-04179-1",
+      "title": "Association between international normalized ratio-to-albumin ratio and mortality in critically ill patients with gastrointestinal bleeding: a retrospective MIMIC-IV database study",
+      "authors": [
+        "Xingyi Yang",
+        "Shasha Ying",
+        "Lihong Lv",
+        "Yishu Ji",
+        "Jiaqian Ying",
+        "Huyan Ke"
+      ],
+      "journal": "BMC Gastroenterology",
+      "year": 2025,
+      "volume": "25",
+      "issue": "1",
+      "pages": "574",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "tdm",
+          "start": "2025-08-11"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "vor",
+          "start": "2025-08-11"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "rpr-arf",
+      "doi": "10.1186/s12890-025-03894-5",
+      "doi_url": "https://doi.org/10.1186/s12890-025-03894-5",
+      "title": "Association between the red cell distribution width-to-platelet ratio and 30-day all-cause mortality among patients with acute respiratory failure: a retrospective analysis of the MIMIC-IV database",
+      "authors": [
+        "Yong You",
+        "Kengliang Rao",
+        "Hongjia Chen",
+        "Min Wang",
+        "Shuwei Chen",
+        "Li Chen"
+      ],
+      "journal": "BMC Pulmonary Medicine",
+      "year": 2025,
+      "volume": "25",
+      "issue": "1",
+      "pages": "433",
+      "publisher": "Springer Science and Business Media LLC",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "tdm",
+          "start": "2025-09-30"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+          "content_version": "vor",
+          "start": "2025-09-30"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "sae-prediction",
+      "doi": "10.3389/fcimb.2025.1545979",
+      "doi_url": "https://doi.org/10.3389/fcimb.2025.1545979",
+      "title": "Early prediction of sepsis associated encephalopathy in elderly ICU patients using machine learning models: a retrospective study based on the MIMIC-IV database",
+      "authors": [
+        "Yupeng Han",
+        "Xiyuan Xie",
+        "Jiapeng Qiu",
+        "Yijie Tang",
+        "Zhiwei Song",
+        "Wangyu Li",
+        "Xiaodan Wu"
+      ],
+      "journal": "Frontiers in Cellular and Infection Microbiology",
+      "year": 2025,
+      "volume": "15",
+      "issue": null,
+      "pages": "1545979",
+      "publisher": "Frontiers Media SA",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_content_version": "vor",
+      "crossref_license_entries": [
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "content_version": "vor",
+          "start": "2025-04-17"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "shr-strokesepsis",
+      "doi": "10.1177/19418744261419989",
+      "doi_url": "https://doi.org/10.1177/19418744261419989",
+      "title": "Association of Stress Hyperglycemia Ratio with Sepsis and Mortality in Critically Ill Stroke Patients: A Retrospective Cohort Study from MIMIC-IV",
+      "authors": [
+        "Shuai Yuan",
+        "Junjie Wang",
+        "Dingkang Xu",
+        "Ying Deng",
+        "Weihong Huang",
+        "Tianci Wu",
+        "Jun Lu"
+      ],
+      "journal": "The Neurohospitalist",
+      "year": 2026,
+      "volume": "16",
+      "issue": "4",
+      "pages": "329-338",
+      "publisher": "SAGE Publications",
+      "license": "No Creative Commons licence recorded by Crossref",
+      "license_url": "https://journals.sagepub.com/page/policies/text-and-data-mining-license",
+      "license_content_version": "tdm",
+      "crossref_license_entries": [
+        {
+          "url": "https://journals.sagepub.com/page/policies/text-and-data-mining-license",
+          "content_version": "tdm",
+          "start": "2026-01-23"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    },
+    {
+      "case_id": "vasoactive-shock",
+      "doi": "10.1097/MD.0000000000045746",
+      "doi_url": "https://doi.org/10.1097/MD.0000000000045746",
+      "title": "Association between vasoactive drug use and 28-day in-hospital mortality in patients with septic shock in the intensive care unit: A retrospective study based on the MIMIC-IV database",
+      "authors": [
+        "Qiangqiang Zhang",
+        "Yanbing Shen",
+        "Zehao Liu",
+        "Shuai Zhang",
+        "Weidong Jin",
+        "Zhonghu Li"
+      ],
+      "journal": "Medicine",
+      "year": 2025,
+      "volume": "104",
+      "issue": "44",
+      "pages": "e45746",
+      "publisher": "Ovid Technologies (Wolters Kluwer Health)",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "license_content_version": "unspecified",
+      "crossref_license_entries": [
+        {
+          "url": "http://creativecommons.org/licenses/by/4.0/",
+          "content_version": "unspecified",
+          "start": "2025-10-31"
+        }
+      ],
+      "changes": "Only the whole-cohort column of Table 1 is reproduced, as label/value pairs; labels and values were extracted from the published table by a language model, audited, and reformatted as CSV; subgroup columns and p-values are omitted."
+    }
+  ]
+}

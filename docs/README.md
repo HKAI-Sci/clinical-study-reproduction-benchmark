@@ -23,10 +23,16 @@ cra-eval validate --dataset tmp/dataset
 cra-eval selftest --dataset tmp/dataset --output tmp/selftest
 ```
 
-The builder preserves reference CSV bytes and scoring semantics, removes
-non-executable `gaps`/`uncertainty_notes` metadata, and relocates the reference
-under `scoring_inputs/reference/`. Questions and schemas are the agent interface;
-reference annotations remain in the evaluator environment.
+The builder preserves scoring semantics, removes non-executable
+`gaps`/`uncertainty_notes` metadata, and relocates the reference under
+`scoring_inputs/reference/`. The reference table keeps only its label and
+whole-cohort columns (all rows, header text and CSV bytes of those cells), and
+the spec's `published_reference.columns` drops its subgroup and p-value entries
+to match. Each case gets `scoring_inputs/reference/SOURCE.md` and the root gets
+`SOURCES.md`, both from [dataset-sources.json](dataset-sources.json), which
+`scripts/fetch_sources.py --dataset PATH` records once from Crossref (DOI only).
+Questions and schemas are the agent interface; reference annotations remain in
+the evaluator environment.
 
 Attach an already-audited sanitized log export separately:
 

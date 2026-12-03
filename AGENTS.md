@@ -14,7 +14,9 @@
 - `engine/` is the extracted deterministic scorer. Preserve scoring semantics;
   provenance is in `docs/extraction_manifest.json`.
 - `scripts/build_dataset.py` exports only DOI tasks, schemas and numerical scoring
-  annotations from a frozen 18-case source package into a new directory.
+  annotations from a frozen 18-case source package into a new directory. Reference
+  tables keep only the label and whole-cohort columns; per-case attribution comes
+  from `docs/dataset-sources.json` (written once by `scripts/fetch_sources.py`).
 - `scripts/attach_experiment_logs.py` packages an already-audited sanitized export
   as a separately checksummed appendix; it never makes logs an evaluator input.
 - Never commit clinical records, credentials, paper full text, or runtime reports.

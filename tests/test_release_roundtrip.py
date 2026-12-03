@@ -5,6 +5,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from cra_evaluator.dataset import load_cases
 
 
@@ -22,12 +24,20 @@ def test_export_and_git_clone_preserve_checksums(benchmark, tmp_path):
         rows.append({"case_id": case_id, "paper_title": "Synthetic fixture", "paper_doi": "10.0000/synthetic"})
     (source / "data").mkdir()
     (source / "data/cases.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+    sources = tmp_path / "sources.json"
+    sources.write_text(json.dumps({"retrieved": "2026-01-01", "cases": [{
+        "case_id": row["case_id"], "doi": row["paper_doi"], "doi_url": "https://doi.org/" + row["paper_doi"],
+        "title": "Synthetic fixture", "authors": ["A Author", "B Author"], "journal": "Synthetic Journal",
+        "year": 2026, "volume": "1", "issue": None, "pages": "1", "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/", "license_content_version": "vor",
+        "changes": "Synthetic change note.",
+    } for row in rows]}))
     script = Path(__file__).resolve().parents[1] / "scripts/build_dataset.py"
     module_spec = importlib.util.spec_from_file_location("build_dataset", script)
     builder = importlib.util.module_from_spec(module_spec)
     module_spec.loader.exec_module(builder)
     output = tmp_path / "exported"
-    builder.build(source, output)
+    builder.build(source, output, sources)
 
     def git(*args, cwd=output):
         subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True)
@@ -43,3 +53,24 @@ def test_export_and_git_clone_preserve_checksums(benchmark, tmp_path):
     assert len(cases) == 18
     for case in cases.values():
         assert b"\r\n" in case.reference.read_bytes()
+        assert (case.reference.parent / "SOURCE.md").is_file()
+    assert "CC BY 4.0" in (clone / "SOURCES.md").read_text()
+    checksummed = (clone / "SHA256SUMS").read_text()
+    assert "  SOURCES.md\n" in checksummed and "reference/SOURCE.md\n" in checksummed
+
+
+def test_reference_keeps_only_label_and_whole_cohort_columns(tmp_path):
+    script = Path(__file__).resolve().parents[1] / "scripts/build_dataset.py"
+    module_spec = importlib.util.spec_from_file_location("build_dataset", script)
+    builder = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(builder)
+    table = tmp_path / "table1.csv"
+    table.write_bytes(b'Variable,"A (n = 1,0)",All,P\r\nAge,1,"2, 3",0.1\r\nSex,,4,\r\n')
+    assert builder.whole_cohort_table(table, "Variable", "All") == 'Variable,All\r\nAge,"2, 3"\r\nSex,4\r\n'
+    spec = {"validation": {"published_alignment_scope": "total_only"}, "published_reference": {
+        "columns": {"total": {"column_name": "All"}, "groups": [{"column_name": "A"}], "p_value": {"column_name": "P"}}}}
+    builder.whole_cohort_spec(spec)
+    assert spec["published_reference"]["columns"] == {"total": {"column_name": "All"}, "groups": []}
+    spec["validation"]["published_alignment_scope"] = "all_columns"
+    with pytest.raises(ValueError, match="total_only"):
+        builder.whole_cohort_spec(spec)
