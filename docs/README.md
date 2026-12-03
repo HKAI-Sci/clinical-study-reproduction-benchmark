@@ -7,11 +7,9 @@ local submissions. Output: workspaces, run evidence, scores and an 18-case packa
 - [Experiment toolkit](experiments.md): conditions, prompts, runners, tools,
   batch configuration and submission-to-score provenance.
 - [Experiment extraction](experiment-extraction.json): source hashes and prompt snapshots.
-- [Experiment toolkit implementation scope](plans/experiment-toolkit.md).
 - [Scoring contract](scoring.md): interpreting a submission's score.
 - [Extraction manifest](extraction_manifest.json): source commit and source file hashes.
 - [Verification evidence](verification.md): installation, tests and extraction parity.
-- [Release boundaries and verification](plans/benchmark-release.md).
 - [Dataset card source](dataset-card.md) and [component terms](dataset-license.txt).
 - [Experiment evidence appendix](experiment-logs.md): separate run/artifact provenance.
 
