@@ -1,10 +1,12 @@
 # Maintainer documentation
 
+Maintainer notes for the Clinical Study Reproduction Benchmark evaluator.
+
 Owner: the benchmark maintainer. Scope: experiments, standalone evaluation and
 DOI-only dataset export. Input: task specifications, campaign configurations and
 local submissions. Output: workspaces, run evidence, scores and an 18-case package.
 
-- [Experiment toolkit](experiments.md): conditions, prompts, runners, tools,
+- [Experiment toolkit](experiments.md): configurations, prompts, runners, tools,
   batch configuration and submission-to-score provenance.
 - [Experiment extraction](experiment-extraction.json): source hashes and prompt snapshots.
 - [Scoring contract](scoring.md): interpreting a submission's score.

@@ -6,10 +6,15 @@ benchmark tasks and scoring references are outside this directory. Neither
 `prepare` nor the scorer reads these records. Do not expose them to an agent under
 evaluation. The main dataset viewer remains the 18-task catalog.
 
-The archive covers **18 studies × 9 conditions × 3 runs = 486 runs**:
-324 runs have interaction event streams; 162 CRA runs have stage prompts,
-responses, status records and code artifacts. CRA records are not complete
-baseline-style event streams. Available attempts and failures are retained.
+The archive covers **18 studies × 9 configurations × 3 runs = 486 runs**:
+324 General and + Context runs have interaction event streams; 162
++ Context + Procedure runs have stage prompts, responses, status records and code
+artifacts. Stage records are not complete event streams like those of the other
+configurations. Available attempts and failures are retained.
+
+Machine identifiers keep their historical names: arm ids such as `gpt_cra`, the
+`system` labels in runs.jsonl and the `cra-*` format labels. "CRA" is the code
+name of the paper's + Context + Procedure system; it does not name the benchmark.
 
 ## Locate and cite a trajectory
 
@@ -34,24 +39,34 @@ For example, the Opus General interaction trace for ACAG–HF is at
 the excerpt and its source fingerprint. A figure or table citation should identify
 its actual run and file; a case-level label alone is insufficient.
 
-## Download by condition
+## Configurations and downloads
 
-| Condition | Runs | Evidence | Archive |
-|---|---:|---|---|
-| GPT General | 54 | Interaction events | [Download](archives/gpt_general.tar.gz) |
-| GPT Context | 54 | Interaction events | [Download](archives/gpt_context.tar.gz) |
-| GPT CRA | 54 | Stage artifacts | [Download](archives/gpt_cra.tar.gz) |
-| GLM General | 54 | Interaction events | [Download](archives/glm_general.tar.gz) |
-| GLM Context | 54 | Interaction events | [Download](archives/glm_context.tar.gz) |
-| GLM CRA | 54 | Stage artifacts | [Download](archives/glm_cra.tar.gz) |
-| Opus General | 54 | Interaction events | [Download](archives/opus_general.tar.gz) |
-| Opus Context | 54 | Interaction events | [Download](archives/opus_context.tar.gz) |
-| Opus CRA | 54 | Stage artifacts | [Download](archives/opus_cra.tar.gz) |
+Each archive holds one of the paper's nine configurations. The paper's harnesses
+are Codex for GPT-5.5 General and + Context, and the Claude Agent SDK for GLM-5.2
+and Opus-4.8 General and + Context; + Context + Procedure runs all three models
+on a staged runtime built on the Claude Agent SDK.
+
+| Arm id | Paper configuration | Model | Harness in the paper | `system` label | Runs | Evidence | Archive |
+|---|---|---|---|---|---:|---|---|
+| `glm_general` | General | GLM-5.2 | Claude Agent SDK | `GLM` | 54 | Interaction events | [Download](archives/glm_general.tar.gz) |
+| `glm_context` | + Context | GLM-5.2 | Claude Agent SDK | `GLM-Context` | 54 | Interaction events | [Download](archives/glm_context.tar.gz) |
+| `glm_cra` | + Context + Procedure | GLM-5.2 | Staged runtime on the Claude Agent SDK | `CRA` | 54 | Stage artifacts | [Download](archives/glm_cra.tar.gz) |
+| `gpt_general` | General | GPT-5.5 | Codex | `Codex` | 54 | Interaction events | [Download](archives/gpt_general.tar.gz) |
+| `gpt_context` | + Context | GPT-5.5 | Codex | `Codex-Context` | 54 | Interaction events | [Download](archives/gpt_context.tar.gz) |
+| `gpt_cra` | + Context + Procedure | GPT-5.5 | Staged runtime on the Claude Agent SDK | `CRA-GPT55` | 54 | Stage artifacts | [Download](archives/gpt_cra.tar.gz) |
+| `opus_general` | General | Opus-4.8 | Claude Agent SDK | `Opus48` | 54 | Interaction events | [Download](archives/opus_general.tar.gz) |
+| `opus_context` | + Context | Opus-4.8 | Claude Agent SDK | `Opus48-Context` | 54 | Interaction events | [Download](archives/opus_context.tar.gz) |
+| `opus_cra` | + Context + Procedure | Opus-4.8 | Staged runtime on the Claude Agent SDK | `CRA-Opus48` | 54 | Stage artifacts | [Download](archives/opus_cra.tar.gz) |
+
+In the evaluator's campaign configurations, the arm field `condition` selects
+the configuration: `general` is General, `context` is + Context and `cra` is
++ Context + Procedure.
 
 This directory has its own `SHA256SUMS`. Check the downloaded appendix with
 `sha256sum -c SHA256SUMS` from this directory. The evaluator repository also provides
-[`scripts/verify_experiment_logs.py`](https://github.com/BKZhao/cra-benchmark-evaluator/blob/main/scripts/verify_experiment_logs.py)
-to verify all members and run links.
+[`scripts/verify_experiment_logs.py`](https://github.com/HKAI-Sci/cra-benchmark-evaluator/blob/main/scripts/verify_experiment_logs.py)
+to verify all members and run links (this address is a placeholder until the
+public location is final; see the dataset README's Links section).
 These optional files are not listed in the benchmark's root `SHA256SUMS`;
 evaluation works without downloading them.
 
@@ -90,7 +105,8 @@ the archive owner to resolve the retained source without exposing private paths.
 Hashes establish file identity; redacted payloads cannot be recovered from this
 release. Historical scores are not included as a benchmark viewer configuration.
 
-432 runs have a top-level run manifest. The 54 GLM CRA runs have stage records but
-no top-level manifest in the retained archive; their unavailable model/timestamp
-fields are null and `run_metadata_available` is false. Stage metadata remains
-available inside their archive. No missing run manifest has been reconstructed.
+432 runs have a top-level run manifest. The 54 GLM-5.2 + Context + Procedure
+runs (`glm_cra`) have stage records but no top-level manifest in the retained
+archive; their unavailable model/timestamp fields are null and
+`run_metadata_available` is false. Stage metadata remains available inside their
+archive. No missing run manifest has been reconstructed.

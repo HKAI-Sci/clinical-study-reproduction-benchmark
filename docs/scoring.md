@@ -51,5 +51,5 @@ an invalid submission rather than assigned an ordinary numerical score.
 Report case-level scores. For an overall benchmark result, evaluate all 18 cases
 with a fixed agent configuration, count failed/missing runs as zero, and report
 the arithmetic mean together with the number of completed cases. Do not average
-only successful cases. Runtime/API costs and data-access conditions should be
+only successful cases. Runtime/API costs and data-access terms should be
 reported alongside agent results.

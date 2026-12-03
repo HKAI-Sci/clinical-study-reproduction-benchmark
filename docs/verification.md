@@ -8,25 +8,26 @@ The experiment toolkit was validated on 2026-12-03 with Python 3.12.3 and
 [`requirements.lock`](../requirements.lock):
 
 - `python -m pytest -q`: 24 passed. The added tests launch actual local synthetic
-  agent processes through custom, Codex-shaped, Claude-shaped and CRA-request
-  adapters; they verify score 100, failure/timeout denominators, completion events,
+  agent processes through custom, Codex-shaped, Claude-shaped and `cra`
+  engine-request adapters; they verify score 100, failure/timeout denominators, completion events,
   workspace separation, input changes, resume, concurrent-controller exclusion,
   submission path checks and artifact tamper detection.
-- Installed CLI: all 18 cases × 3 repeats prepared for both General and Context
-  in the Codex and Claude configurations (108 jobs each); the CRA config prepared
-  54 engine requests. All 270 workspaces exclude scoring reference CSVs. No agent
+- Installed CLI: all 18 cases × 3 repeats prepared for both General and + Context
+  with the Codex and Claude campaign files (108 jobs each); the + Context
+  + Procedure campaign file (`cra.json`) prepared 54 engine requests. All 270 workspaces exclude scoring reference CSVs. No agent
   process was launched by these dry runs.
 - The installed scorer completed its synthetic selftest for all 18 cases. The
   deterministic scoring engine is unchanged by the experiment-toolkit extraction.
 - A local, ephemeral PostgreSQL instance verified that the SQL helper returns
   synthetic rows and refuses writes in its read-only transaction. The database
   was stopped after the test. This does not validate a user's MIMIC installation.
-- Seven domain reference files match all 162 historical Context run input
+- Seven domain reference files match all 162 historical + Context run input
   manifests: 1,134 matching file hashes. Six historical prompt snapshots were
   rendered from the retained source code with source hashes recorded.
 - Native CLI help/flags were inspected locally with Codex
-  `0.173.0-alpha.4.1` and Claude Code `2.1.152`. No real model session was executed.
-  The original CRA engine and its DOI/session bridge are external dependencies;
+  `0.173.0-alpha.4.1` and the `claude` CLI (Claude Code) `2.1.152`. No real model
+  session was executed. The staged runtime of + Context + Procedure (code name
+  CRA) and its DOI/session bridge are external dependencies;
   only the adapter contract was exercised with a synthetic engine process.
 
 See [experiment instructions](experiments.md) and

@@ -1,24 +1,28 @@
 # Running benchmark experiments
 
-Owner: benchmark maintainer. Scope: experiment conditions, agent runners, batch
+Owner: benchmark maintainer. Scope: experiment configurations, agent runners, batch
 configuration and submission-to-score evidence. Inputs: the HF task package,
 installed agent tools and authorized MIMIC-IV access. Outputs: local run evidence
 and deterministic score reports. See [scoring](scoring.md) for the metric and
 [extraction provenance](experiment-extraction.json) for source hashes.
 
-## Conditions and prompts
+## Configurations and prompts
 
-| Condition | Agent-visible material | Execution |
-| --- | --- | --- |
-| `general` | DOI, question, output schema and workspace tools | Codex, Claude Code or your command |
-| `context` | General inputs plus seven domain references | The same runner/model as its General comparison |
-| `cra` | Task inputs, domain references and engine request | Separately installed CRA engine through its adapter |
+The arm field `condition` selects the configuration; its values keep their
+historical ids. The paper's nine configurations map to these ids, the log arm
+ids and the `system` labels in the [README](../README.md#configurations-and-identifiers).
+
+| `condition` | Paper configuration | Agent-visible material | Execution |
+| --- | --- | --- | --- |
+| `general` | General | DOI, question, output schema and workspace tools | Codex, the `claude` command-line program, or your command |
+| `context` | + Context | General inputs plus seven domain references | The same runner/model as its General comparison |
+| `cra` | + Context + Procedure | Task inputs, domain references and engine request | Separately installed staged runtime through its adapter |
 
 The live prompt lives in `src/cra_evaluator/resources/experiments/prompts/`.
 `task.md` owns the shared task contract; `context.md` adds domain guidance;
 `cra.md` defines the engine handoff. Three wording variants are available:
 `original`, `perturbation_1`, `perturbation_2`. These are adaptations to the
-DOI-only dataset, not byte-identical historical experimental conditions.
+DOI-only dataset, not byte-identical historical experimental prompts.
 
 The original source-rendered templates are retained for inspection:
 [baseline original](historical-prompts/baseline-original.md),
@@ -29,14 +33,15 @@ The original source-rendered templates are retained for inspection:
 [AssemblyValidationAgent](historical-prompts/AssemblyValidationAgent.md).
 These historical templates refer to the original runtime's inputs/tools; they
 are not the live prompts for the standalone DOI interface. Per-run historical
-prompts remain in the separate [HF evidence appendix](https://huggingface.co/datasets/bingkzhao/CRA/tree/main/experiment_logs).
+prompts remain in the separate `experiment_logs/` evidence appendix of the dataset
+(see the [README](../README.md#links) for its address).
 
-The seven knowledge references match the recorded input hashes in all 162 Context
+The seven knowledge references match the recorded input hashes in all 162 + Context
 runs (1,134 file-hash matches). Two were recovered from the retained experiment
 source because the later release checkout had changed them. Historical
-Context runs also included an official `mimic-code` checkout. Supply your own
-checkout with `--mimic-code /path/to/mimic-code` to include it for Context/CRA;
-its content hash is recorded. Without that option the Context condition contains
++ Context runs also included an official `mimic-code` checkout. Supply your own
+checkout with `--mimic-code /path/to/mimic-code` to include it for `context`/`cra`;
+its content hash is recorded. Without that option the + Context configuration contains
 the seven documents only. Agent-retrieved papers and clinical data stay local.
 
 ## Install and prepare a batch
@@ -45,14 +50,14 @@ the seven documents only. Agent-retrieved papers and clinical data stay local.
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -c requirements.lock '.[experiments]'
-cra-eval campaign --dataset ../CRA --config configs/campaigns/codex.json \
+cra-eval campaign --dataset ../dataset --config configs/campaigns/codex.json \
   --output workspaces/codex-batch --dry-run
 ```
 
-This prepares all 18 cases × 2 conditions × 3 repetitions = 108 jobs without
+This prepares all 18 cases × 2 configurations × 3 repetitions = 108 jobs without
 calling a model or database. Models need not be configured for a dry run. The
 [Claude config](../configs/campaigns/claude.json) also prepares 108 jobs; the
-[CRA config](../configs/campaigns/cra.json) prepares 54 engine requests.
+[+ Context + Procedure config](../configs/campaigns/cra.json) prepares 54 engine requests.
 
 The JSON configuration controls `cases` (`"all"` or a case-id array), `runs`,
 `concurrency`, `timeout_seconds`, `prompt_variants` and `arms`. Use one prompt
@@ -65,7 +70,7 @@ To execute the prepared Codex batch:
 ```bash
 export CRA_CODEX_MODEL='YOUR_AVAILABLE_MODEL'
 # Configure Codex authentication and read-only MIMIC_PG_* variables locally.
-cra-eval campaign --dataset ../CRA --config configs/campaigns/codex.json \
+cra-eval campaign --dataset ../dataset --config configs/campaigns/codex.json \
   --output workspaces/codex-batch --resume
 ```
 
@@ -110,16 +115,16 @@ a read-only transaction and statement deadline. No database values are printed
 as previews. Query errors and all generated artifacts remain private local
 evidence; they are not automatically sanitized or uploaded.
 
-## CRA and custom engines
+## + Context + Procedure and custom engines
 
-The **CRA campaign adapter is included; the original CRA three-stage execution
-engine is an external dependency**. This repository does not yet contain that
-engine's orchestrator, MCP toolbox or paper-intake pipeline. Its 54-job dry run
-checks packaging, not real CRA execution. Historical stage prompts alone do not
-replace the engine.
+The **+ Context + Procedure campaign adapter is included; the staged runtime
+that executes this configuration (code name CRA) is an external dependency**.
+This repository does not yet contain that engine's orchestrator, MCP toolbox or
+paper-intake pipeline. Its 54-job dry run checks packaging, not a real staged
+run. Historical stage prompts alone do not replace the engine.
 
-Set `engine_revision` in your local copy of the CRA config to the installed
-engine's actual commit. Set `CRA_ENGINE_MODEL` and `CRA_ENGINE_COMMAND`; the
+Set `engine_revision` in your local copy of `configs/campaigns/cra.json` to the
+installed engine's actual commit. Set `CRA_ENGINE_MODEL` and `CRA_ENGINE_COMMAND`; the
 latter is a JSON argv array, for example:
 
 ```bash
@@ -127,8 +132,8 @@ export CRA_ENGINE_COMMAND='["/path/to/python", "/path/to/your_cra_bridge.py", "-
 ```
 
 That bridge is supplied by the engine operator. It reads the request and stdin
-prompt, obtains the paper through authorized access, invokes the installed CRA
-engine, preserves its stage evidence under `outputs/cra/`, and copies the final
+prompt, obtains the paper through authorized access, invokes the installed staged
+runtime, preserves its stage evidence under `outputs/cra/`, and copies the final
 cohort to `outputs/final_cohort.csv`. Return nonzero on engine failure. The old
 `run_staged_data_builder_from_session.py` expects a prebuilt research session;
 it does not directly accept this DOI request. The bridge must perform that
@@ -159,7 +164,7 @@ run_manifest.json, artifacts.jsonl    run identity and artifact hashes
 ```
 
 The campaign root contains `campaign.json`, `runs.jsonl` and `summary.json`.
-They connect case/DOI, condition, model, repeat, prompt/input hashes, submission,
+They connect case/DOI, configuration, model, repeat, prompt/input hashes, submission,
 score and raw evidence. `runs.jsonl` also hashes each run manifest. Inspect the
 same frozen CSV named in the score report when tracing a result.
 
