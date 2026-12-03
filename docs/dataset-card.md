@@ -15,17 +15,22 @@ configs:
 
 # CRA
 
-18 tasks for evaluating clinical research agents. Given a paper DOI, reconstruct
-the study cohort and Table 1 variables using authorized MIMIC-IV 3.1 data.
+A benchmark of 18 paper-based tasks for evaluating clinical research agents.
+Given a paper DOI, reconstruct the study cohort and Table 1 variables using
+authorized MIMIC-IV 3.1 data.
 
-Submit `final_cohort.csv` following each task's output schema. The evaluator
-reports Table 1 feature F1 (0–100); a failed cohort check gives zero credit.
+Each task provides instructions, an output schema and scorer-only numerical
+references. Submit `final_cohort.csv` following the schema. The evaluator reports
+Table 1 feature F1 (0–100); a failed cohort check gives zero credit.
 
-[Runners, evaluator and instructions](https://github.com/BKZhao/cra-benchmark-evaluator)
-(private; access required). Give the agent only the prepared task workspace.
+[Testing toolkit and evaluator](https://github.com/BKZhao/cra-benchmark-evaluator)
+(private; access required): prompts, Codex/Claude Code runners, batch configurations
+and run-to-score records. Give agents only the prepared task workspace.
 
-Obtain papers through their DOIs and arrange MIMIC-IV access separately. No paper
-PDFs, full text or clinical records are included. Numerical scoring references
-are provided for the evaluator.
+Obtain papers via DOI and arrange MIMIC-IV access separately. Paper PDFs, full
+text and clinical records are not included.
 
-[Experiment logs](experiment_logs/README.md) are a separate evidence appendix.
+[Experiment logs](experiment_logs/README.md) are a separate, sanitized evidence
+appendix for tracing the CRA paper's experimental trajectories. They are not
+required for evaluation; keep them and scoring references outside the agent's
+workspace.
