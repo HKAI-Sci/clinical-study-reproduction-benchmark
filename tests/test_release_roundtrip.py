@@ -1,4 +1,5 @@
 """Verify the generated benchmark survives an actual Git publish/clone boundary."""
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -8,6 +9,15 @@ from pathlib import Path
 import pytest
 
 from cra_evaluator.dataset import load_cases
+
+REPOSITORY = Path(__file__).resolve().parents[1]
+
+
+def load_builder():
+    module_spec = importlib.util.spec_from_file_location("build_dataset", REPOSITORY / "scripts/build_dataset.py")
+    builder = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(builder)
+    return builder
 
 
 def test_export_and_git_clone_preserve_checksums(benchmark, tmp_path):
@@ -32,10 +42,7 @@ def test_export_and_git_clone_preserve_checksums(benchmark, tmp_path):
         "license_url": "https://creativecommons.org/licenses/by/4.0/", "license_content_version": "vor",
         "changes": "Synthetic change note.",
     } for row in rows]}))
-    script = Path(__file__).resolve().parents[1] / "scripts/build_dataset.py"
-    module_spec = importlib.util.spec_from_file_location("build_dataset", script)
-    builder = importlib.util.module_from_spec(module_spec)
-    module_spec.loader.exec_module(builder)
+    builder = load_builder()
     output = tmp_path / "exported"
     builder.build(source, output, sources)
 
@@ -57,13 +64,32 @@ def test_export_and_git_clone_preserve_checksums(benchmark, tmp_path):
     assert "CC BY 4.0" in (clone / "SOURCES.md").read_text()
     checksummed = (clone / "SHA256SUMS").read_text()
     assert "  SOURCES.md\n" in checksummed and "reference/SOURCE.md\n" in checksummed
+    # The seven + Context documents survive the clone byte for byte and are checksummed.
+    assert len(builder.CONTEXT_FILES) == 7
+    for name, expected in builder.CONTEXT_FILES.items():
+        data = (clone / "context" / name).read_bytes()
+        assert data == (REPOSITORY / "context" / name).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == expected
+        assert f"{expected}  context/{name}\n" in checksummed
+    assert "  context/README.md\n" in checksummed
+
+
+def test_context_copy_refuses_changed_or_extra_files(tmp_path):
+    builder = load_builder()
+    context = tmp_path / "context"
+    shutil.copytree(REPOSITORY / "context", context)
+    handbook = context / "agent_inputs/knowledge/data-build/mimic-data-build-grounding/references/mimic-code-handbook.md"
+    handbook.write_bytes(handbook.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="differs"):
+        builder.copy_context(tmp_path / "out1", context)
+    shutil.copyfile(REPOSITORY / "context" / handbook.relative_to(context), handbook)
+    (context / "agent_inputs/knowledge/data-build/extra.md").write_text("extra\n")
+    with pytest.raises(ValueError, match="Unexpected"):
+        builder.copy_context(tmp_path / "out2", context)
 
 
 def test_reference_keeps_only_label_and_whole_cohort_columns(tmp_path):
-    script = Path(__file__).resolve().parents[1] / "scripts/build_dataset.py"
-    module_spec = importlib.util.spec_from_file_location("build_dataset", script)
-    builder = importlib.util.module_from_spec(module_spec)
-    module_spec.loader.exec_module(builder)
+    builder = load_builder()
     table = tmp_path / "table1.csv"
     table.write_bytes(b'Variable,"A (n = 1,0)",All,P\r\nAge,1,"2, 3",0.1\r\nSex,,4,\r\n')
     assert builder.whole_cohort_table(table, "Variable", "All") == 'Variable,All\r\nAge,"2, 3"\r\nSex,4\r\n'

@@ -4,6 +4,8 @@ Input is the existing 18-case release layout; output must be a new directory.
 Only explicit task/schema/reference files are written. Source data is not edited.
 Each reference table keeps only its label and whole-cohort columns, the only
 published values the scorer uses, and is attributed from docs/dataset-sources.json.
+The + Context material in context/ is copied byte for byte and checked against
+the input hashes recorded in the paper's + Context runs.
 """
 from __future__ import annotations
 
@@ -19,6 +21,24 @@ from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 SOURCES = REPOSITORY / "docs/dataset-sources.json"
+CONTEXT = REPOSITORY / "context"
+# The seven + Context documents, as recorded in all 162 + Context run manifests.
+CONTEXT_FILES = {
+    "agent_inputs/knowledge/data-build/clinical-concept-mapping/references/concept-mapping-patterns.md":
+        "35d3218fc1c7bcdf732953a6fb0d22d6bae4a76a46ad20ed79cbd5099b21acbf",
+    "agent_inputs/knowledge/data-build/clinical-sql-cohort-construction/references/cohort-construction-patterns.md":
+        "6ac7a2fe20a713a430508d2fb81faf61196577c8772f475619992f5c5e695374",
+    "agent_inputs/knowledge/data-build/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md":
+        "8a4888c8a9c8d6f40739f08e924f66e3774a1f8f8e6a29c3a640dd0559bebea8",
+    "agent_inputs/knowledge/data-build/clinical-table-alignment/references/table-alignment-patterns.md":
+        "11b70f4b5fb4366355032f2021b8af725dbc6a5283b58bba01f30a087849dd30",
+    "agent_inputs/knowledge/data-build/clinical-table-validation/references/table-validation-patterns.md":
+        "5434208472d502be03bc31cf35449c5f2ca963e7140b67ed70ec952b3eee55fb",
+    "agent_inputs/knowledge/data-build/clinical-temporal-aggregation/references/temporal-aggregation-patterns.md":
+        "111607dae1063f8bfccc87741dd47869559bee8f748729debb33e71923047abf",
+    "agent_inputs/knowledge/data-build/mimic-data-build-grounding/references/mimic-code-handbook.md":
+        "e2932fc22705515a3e75fa6086f655dd573a3cebb193504f806832cd060be650",
+}
 CONTENT_VERSIONS = {"vor": "version of record", "unspecified": "content version unspecified",
                     "am": "accepted manuscript", "tdm": "text and data mining"}
 VARIABLE_FIELDS = {
@@ -186,6 +206,20 @@ credit. The final result is Table 1 feature F1 on a 0–100 scale.
 """
 
 
+def copy_context(output: Path, context: Path = CONTEXT) -> None:
+    """Copy the + Context documents and their README; refuse any changed byte."""
+    files = {path.relative_to(context).as_posix() for path in context.rglob("*") if path.is_file()}
+    if files != set(CONTEXT_FILES) | {"README.md"}:
+        raise ValueError(f"Unexpected + Context files: {sorted(files ^ (set(CONTEXT_FILES) | {'README.md'}))}")
+    for name in sorted(files):
+        data = (context / name).read_bytes()
+        if name in CONTEXT_FILES and hashlib.sha256(data).hexdigest() != CONTEXT_FILES[name]:
+            raise ValueError(f"+ Context document differs from the paper's runs: {name}")
+        target = output / "context" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
 def build(source: Path, output: Path, sources_path: Path = SOURCES) -> None:
     rows = [json.loads(line) for line in (source / "data/cases.jsonl").read_text().splitlines()]
     if len(rows) != 18 or len({row["case_id"] for row in rows}) != 18:
@@ -238,6 +272,7 @@ def build(source: Path, output: Path, sources_path: Path = SOURCES) -> None:
     shutil.copyfile(REPOSITORY / "docs/dataset-license.txt", output / "LICENSE")
     (output / "licenses").mkdir()
     shutil.copyfile(REPOSITORY / "LICENSE", output / "licenses/Apache-2.0.txt")
+    copy_context(output)
     # Checksums cover exact bytes, including CSV line endings on every platform.
     (output / ".gitattributes").write_text("* -text\n", encoding="utf-8")
     (output / "SHA256SUMS").write_text("".join(

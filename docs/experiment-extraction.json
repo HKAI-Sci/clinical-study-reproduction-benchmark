@@ -1,59 +1,87 @@
 {
   "source_commit": "efb22fef5dca0624266f3f4301c26a50fd7d5d5a",
-  "purpose": "Campaign adapter and prompt extraction provenance; not a historical replay claim",
+  "purpose": "Provenance of the paper's prompts in docs/historical-prompts/ and of the + Context documents in context/; not a historical replay claim",
   "files": [
     {
       "source": "knowledge/data-build/clinical-concept-mapping/references/concept-mapping-patterns.md",
       "source_sha256": "35d3218fc1c7bcdf732953a6fb0d22d6bae4a76a46ad20ed79cbd5099b21acbf",
-      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-concept-mapping/references/concept-mapping-patterns.md",
+      "destination": "context/agent_inputs/knowledge/data-build/clinical-concept-mapping/references/concept-mapping-patterns.md",
       "destination_sha256": "35d3218fc1c7bcdf732953a6fb0d22d6bae4a76a46ad20ed79cbd5099b21acbf",
       "change": "byte-preserved reference matching recorded Context input hashes",
       "source_commit": "6053b2495a162e9acb7574451f1f83c1b766a906",
-      "source_collection": "retained experiment source"
+      "source_collection": "retained experiment source",
+      "mimic_agent_commits_byte_identical": [
+        "d836296",
+        "bfcae86"
+      ]
     },
     {
       "source": "knowledge/data-build/clinical-sql-cohort-construction/references/cohort-construction-patterns.md",
       "source_sha256": "6ac7a2fe20a713a430508d2fb81faf61196577c8772f475619992f5c5e695374",
-      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-sql-cohort-construction/references/cohort-construction-patterns.md",
+      "destination": "context/agent_inputs/knowledge/data-build/clinical-sql-cohort-construction/references/cohort-construction-patterns.md",
       "destination_sha256": "6ac7a2fe20a713a430508d2fb81faf61196577c8772f475619992f5c5e695374",
-      "change": "byte-preserved domain reference"
+      "change": "byte-preserved domain reference",
+      "mimic_agent_commits_byte_identical": [
+        "d836296",
+        "bfcae86"
+      ]
     },
     {
       "source": "knowledge/data-build/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md",
       "source_sha256": "8a4888c8a9c8d6f40739f08e924f66e3774a1f8f8e6a29c3a640dd0559bebea8",
-      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md",
+      "destination": "context/agent_inputs/knowledge/data-build/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md",
       "destination_sha256": "8a4888c8a9c8d6f40739f08e924f66e3774a1f8f8e6a29c3a640dd0559bebea8",
       "change": "byte-preserved reference matching recorded Context input hashes",
       "source_commit": "6053b2495a162e9acb7574451f1f83c1b766a906",
-      "source_collection": "retained experiment source"
+      "source_collection": "retained experiment source",
+      "mimic_agent_commits_byte_identical": [
+        "d836296",
+        "bfcae86"
+      ]
     },
     {
       "source": "knowledge/data-build/clinical-table-alignment/references/table-alignment-patterns.md",
       "source_sha256": "11b70f4b5fb4366355032f2021b8af725dbc6a5283b58bba01f30a087849dd30",
-      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-table-alignment/references/table-alignment-patterns.md",
+      "destination": "context/agent_inputs/knowledge/data-build/clinical-table-alignment/references/table-alignment-patterns.md",
       "destination_sha256": "11b70f4b5fb4366355032f2021b8af725dbc6a5283b58bba01f30a087849dd30",
-      "change": "byte-preserved domain reference"
+      "change": "byte-preserved domain reference",
+      "mimic_agent_commits_byte_identical": [
+        "d836296",
+        "bfcae86"
+      ]
     },
     {
       "source": "knowledge/data-build/clinical-table-validation/references/table-validation-patterns.md",
       "source_sha256": "5434208472d502be03bc31cf35449c5f2ca963e7140b67ed70ec952b3eee55fb",
-      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-table-validation/references/table-validation-patterns.md",
+      "destination": "context/agent_inputs/knowledge/data-build/clinical-table-validation/references/table-validation-patterns.md",
       "destination_sha256": "5434208472d502be03bc31cf35449c5f2ca963e7140b67ed70ec952b3eee55fb",
-      "change": "byte-preserved domain reference"
+      "change": "byte-preserved domain reference",
+      "mimic_agent_commits_byte_identical": [
+        "d836296",
+        "bfcae86"
+      ]
     },
     {
       "source": "knowledge/data-build/clinical-temporal-aggregation/references/temporal-aggregation-patterns.md",
       "source_sha256": "111607dae1063f8bfccc87741dd47869559bee8f748729debb33e71923047abf",
-      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-temporal-aggregation/references/temporal-aggregation-patterns.md",
+      "destination": "context/agent_inputs/knowledge/data-build/clinical-temporal-aggregation/references/temporal-aggregation-patterns.md",
       "destination_sha256": "111607dae1063f8bfccc87741dd47869559bee8f748729debb33e71923047abf",
-      "change": "byte-preserved domain reference"
+      "change": "byte-preserved domain reference",
+      "mimic_agent_commits_byte_identical": [
+        "d836296",
+        "bfcae86"
+      ]
     },
     {
       "source": "knowledge/data-build/mimic-data-build-grounding/references/mimic-code-handbook.md",
       "source_sha256": "e2932fc22705515a3e75fa6086f655dd573a3cebb193504f806832cd060be650",
-      "destination": "src/cra_evaluator/resources/experiments/knowledge/mimic-data-build-grounding/references/mimic-code-handbook.md",
+      "destination": "context/agent_inputs/knowledge/data-build/mimic-data-build-grounding/references/mimic-code-handbook.md",
       "destination_sha256": "e2932fc22705515a3e75fa6086f655dd573a3cebb193504f806832cd060be650",
-      "change": "byte-preserved domain reference"
+      "change": "byte-preserved domain reference",
+      "mimic_agent_commits_byte_identical": [
+        "d836296",
+        "bfcae86"
+      ]
     }
   ],
   "behavior_sources": [

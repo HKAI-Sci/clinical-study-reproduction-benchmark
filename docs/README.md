@@ -30,8 +30,11 @@ the spec's `published_reference.columns` drops its subgroup and p-value entries
 to match. Each case gets `scoring_inputs/reference/SOURCE.md` and the root gets
 `SOURCES.md`, both from [dataset-sources.json](dataset-sources.json), which
 `scripts/fetch_sources.py --dataset PATH` records once from Crossref (DOI only).
-Questions and schemas are the agent interface; reference annotations remain in
-the evaluator environment.
+The builder also copies the seven + Context documents from
+[context/](../context/README.md) byte for byte into the dataset's `context/`,
+refusing any file whose hash differs from the paper's + Context runs; the root
+`SHA256SUMS` covers them. Questions and schemas are the agent interface;
+reference annotations remain in the evaluator environment.
 
 Attach an already-audited sanitized log export separately:
 

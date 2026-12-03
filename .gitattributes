@@ -1,5 +1,5 @@
-# Preserve byte-identical historical knowledge references, including trailing blank lines.
-src/cra_evaluator/resources/experiments/knowledge/** -text
+# Preserve the byte-identical + Context documents and prompts, including trailing blank lines.
+context/agent_inputs/** -text
 docs/historical-prompts/*.md -text
-src/cra_evaluator/resources/experiments/knowledge/clinical-concept-mapping/references/concept-mapping-patterns.md whitespace=-blank-at-eof
-src/cra_evaluator/resources/experiments/knowledge/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md whitespace=-blank-at-eof
+context/agent_inputs/knowledge/data-build/clinical-concept-mapping/references/concept-mapping-patterns.md whitespace=-blank-at-eof
+context/agent_inputs/knowledge/data-build/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md whitespace=-blank-at-eof

@@ -1,8 +1,9 @@
 Benchmark component terms
 
 The code and task scaffolding written for this benchmark (task instructions,
-output schemas and scoring specifications) and the released experiment records
-are provided under the Apache License 2.0 in licenses/Apache-2.0.txt.
+output schemas and scoring specifications), the + Context documents in context/
+and the released experiment records are provided under the Apache License 2.0
+in licenses/Apache-2.0.txt.
 
 The published reference values, the whole-cohort Table 1 values in each case's
 scoring_inputs/reference/table1.csv and the published labels and counts that
@@ -12,4 +13,6 @@ attribution under each article's own licence; SOURCES.md and each case's
 scoring_inputs/reference/SOURCE.md give the citation, licence and changes.
 
 Paper PDFs, full text, images and MIMIC-IV patient records are not distributed.
-MIMIC-IV access and use remain subject to its own terms.
+MIMIC-IV access and use remain subject to its own terms. The mimic-code snapshot
+that the paper's + Context runs also received is not distributed; mimic-code is
+MIT-licensed (see context/README.md).
