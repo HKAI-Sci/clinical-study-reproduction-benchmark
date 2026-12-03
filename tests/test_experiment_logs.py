@@ -71,6 +71,8 @@ def test_evidence_verifies_without_becoming_scoring_input(benchmark, evidence, t
     assert script("verify_experiment_logs").verify(benchmark)["runs"] == 3
     rows = [json.loads(line) for line in (benchmark / "experiment_logs/runs.jsonl").read_text().splitlines()]
     assert all("published_F1" not in row and row["paper_doi"] == "10.0000/synthetic" for row in rows)
+    assert list(rows[0])[:7] == ["run_key", "arm_id", "case_id", "run", "system", "paper_configuration", "paper_model"]
+    assert all(row["paper_configuration"] == "General" and row["paper_model"] == "GPT-5.5" for row in rows)
     assert rows[0]["run_manifest_path"].startswith(rows[0]["run_key"] + "/")
     assert rows[1]["run_manifest_path"] is None
     assert rows[1]["run_metadata_available"] is False

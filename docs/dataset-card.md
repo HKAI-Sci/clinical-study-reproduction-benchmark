@@ -210,7 +210,7 @@ They are not required to evaluate another agent and must not be exposed during
 its task.
 
 Use `experiment_logs/runs.jsonl` to locate a run, then its indexed archive and
-member file. Released and source hashes connect sanitized records to privately
+member file. Each record names its `paper_configuration` and `paper_model`. Released and source hashes connect sanitized records to privately
 retained originals. Cite the dataset revision, `run_key`, member path and
 line/event range when referring to a trajectory. These are sanitized evidence
 records, not exact execution replays; the appendix documents omissions and

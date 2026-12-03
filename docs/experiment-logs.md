@@ -44,7 +44,9 @@ its actual run and file; a case-level label alone is insufficient.
 Each archive holds one of the paper's nine configurations. The paper's harnesses
 are Codex for GPT-5.5 General and + Context, and the Claude Agent SDK for GLM-5.2
 and Opus-4.8 General and + Context; + Context + Procedure runs all three models
-on a staged runtime built on the Claude Agent SDK.
+on a staged runtime built on the Claude Agent SDK. Every record in runs.jsonl
+carries `paper_configuration` and `paper_model`, the paper's names for its arm,
+next to `arm_id` and `system`.
 
 | Arm id | Paper configuration | Model | Harness in the paper | `system` label | Runs | Evidence | Archive |
 |---|---|---|---|---|---:|---|---|

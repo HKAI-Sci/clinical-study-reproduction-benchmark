@@ -16,6 +16,9 @@ from pathlib import Path
 from cra_evaluator.dataset import contained_file, load_cases
 
 REPOSITORY = Path(__file__).resolve().parents[1]
+# The paper's names for each arm id's prefix (model) and suffix (configuration).
+PAPER_MODELS = {"glm": "GLM-5.2", "gpt": "GPT-5.5", "opus": "Opus-4.8"}
+PAPER_CONFIGURATIONS = {"general": "General", "context": "+ Context", "cra": "+ Context + Procedure"}
 
 
 def digest(path: Path) -> str:
@@ -25,6 +28,14 @@ def digest(path: Path) -> str:
 
 def jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def paper_labels(arm_id: str) -> dict:
+    """Paper configuration and model of a log arm id such as gpt_cra."""
+    model, _, configuration = arm_id.partition("_")
+    if model not in PAPER_MODELS or configuration not in PAPER_CONFIGURATIONS:
+        raise ValueError(f"Arm id has no paper configuration: {arm_id}")
+    return {"paper_configuration": PAPER_CONFIGURATIONS[configuration], "paper_model": PAPER_MODELS[model]}
 
 
 def write_checksums(root: Path, names: list[str]) -> None:
@@ -76,9 +87,10 @@ def attach(source: Path, dataset: Path) -> dict:
                 else:
                     manifest_member = None
                 exported.append({
+                    name: row[name] for name in ("run_key", "arm_id", "case_id", "run", "system")
+                } | paper_labels(arm_id) | {
                     name: row[name] for name in (
-                        "run_key", "arm_id", "case_id", "run", "system", "record_kind",
-                        "archive_run_prefix", "file_count", "event_count", "event_log_paths",
+                        "record_kind", "archive_run_prefix", "file_count", "event_count", "event_log_paths",
                         "stage_prompt_paths", "stage_response_paths", "code_artifact_count", "redaction_count",
                     )
                 } | {
