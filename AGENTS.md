@@ -1,7 +1,14 @@
-# CRA evaluator
+# CRA benchmark toolkit
 
 - Canonical repository: `BKZhao/cra-benchmark-evaluator`, default branch `main`.
 - Owner: `src/cra_evaluator` prepares tasks and scores local CSV submissions.
+- `experiments/` owns campaign config, input preparation, process adapters and
+  run provenance. `resources/experiments/` owns live prompts, domain references
+  and copied workspace tools. `configs/campaigns/` contains all-case examples.
+- CRA is an external engine adapter; do not claim the original engine is included.
+  Historical prompt snapshots are for inspection, not live DOI-task execution.
+- Knowledge references are byte-preserved historical inputs; `.gitattributes`
+  allows their original trailing blank lines. Update extraction hashes if changed.
 - `engine/` is the extracted deterministic scorer. Preserve scoring semantics;
   provenance is in `docs/extraction_manifest.json`.
 - `scripts/build_dataset.py` exports only DOI tasks, schemas and numerical scoring
@@ -12,4 +19,8 @@
 - Use `tmp/` for synthetic verification, `workspaces/` and `results/` for runs.
 - Install: `python -m pip install -e '.[test]'`. Verify: `python -m pytest -q` and
   `cra-eval selftest --dataset PATH --output tmp/selftest-NEW`.
+- Install `.[test,experiments]` for SQL helper tests. An ephemeral PostgreSQL test
+  runs when local server binaries are installed; it never uses MIMIC credentials.
+- Campaign dry run: `cra-eval campaign --dataset PATH --config
+  configs/campaigns/codex.json --output tmp/campaign-NEW --dry-run`.
 - Maintainer index: [docs/README.md](docs/README.md).

@@ -1,0 +1,13 @@
+Count policy
+- Hard eligibility predicates define the Stage 1 cohort. Follow the output schema's identifier requirements; never fabricate an identifier.
+- Expected N is a sanity check, not an exact optimization target.
+- The accepted row-count window is Expected N ±10%; outside that window the Stage 1 gate fails.
+- Do not stop only because a candidate falls inside the accepted window; first prove the paper's hard inclusion/exclusion predicates.
+- Run focused diagnostic/count-only SQL only to validate hard predicates, item grounding, and row-level uniqueness.
+- Do not chase screened_population counts; Stage 1 gate uses final_cohort as the sanity target.
+- Do not overfit ICD, lab, or time-window rules only to match the exact count.
+- If required variables are complete and a count mismatch remains, record it as a build_gap instead of tuning predicates to close it.
+- When selection/exclusion logic requires measurements to exist for cohort membership or for computing exposure/grouping/index variables, measurement availability exclusions are Stage 1 hard cohort predicates.
+- Do not defer cohort-level measurement availability exclusions to Stage 2; apply them in the final cohort SQL before materializing cohort_demographics.csv.
+- Stage 2 extracts measurement values after the Stage 1 cohort boundary is fixed; it must not redefine cohort membership.
+- Decide from the paper which of a patient's qualifying episodes becomes a cohort row — every episode, the first hospital admission, the first ICU stay, or the first ICU stay of the first hospital admission — state that choice explicitly, and build the cohort to match it; never choose the option whose count lands closest to Expected N.

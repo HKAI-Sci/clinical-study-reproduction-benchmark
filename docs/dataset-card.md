@@ -21,7 +21,7 @@ the study cohort and Table 1 variables using authorized MIMIC-IV 3.1 data.
 Submit `final_cohort.csv` following each task's output schema. The evaluator
 reports Table 1 feature F1 (0–100); a failed cohort check gives zero credit.
 
-[Evaluator and instructions](https://github.com/BKZhao/cra-benchmark-evaluator)
+[Runners, evaluator and instructions](https://github.com/BKZhao/cra-benchmark-evaluator)
 (private; access required). Give the agent only the prepared task workspace.
 
 Obtain papers through their DOIs and arrange MIMIC-IV access separately. No paper

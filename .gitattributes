@@ -1,0 +1,3 @@
+# Preserve byte-identical historical knowledge references, including trailing blank lines.
+src/cra_evaluator/resources/experiments/knowledge/clinical-concept-mapping/references/concept-mapping-patterns.md whitespace=-blank-at-eof
+src/cra_evaluator/resources/experiments/knowledge/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md whitespace=-blank-at-eof

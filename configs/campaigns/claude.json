@@ -1,0 +1,12 @@
+{
+  "format": "cra-campaign",
+  "cases": "all",
+  "runs": 3,
+  "concurrency": 1,
+  "timeout_seconds": 3600,
+  "prompt_variants": ["original"],
+  "arms": [
+    {"id": "claude-general", "runner": "claude", "condition": "general", "model_env": "CRA_CLAUDE_MODEL"},
+    {"id": "claude-context", "runner": "claude", "condition": "context", "model_env": "CRA_CLAUDE_MODEL"}
+  ]
+}

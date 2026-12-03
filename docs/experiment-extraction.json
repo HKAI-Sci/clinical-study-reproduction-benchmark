@@ -1,0 +1,153 @@
+{
+  "source_commit": "efb22fef5dca0624266f3f4301c26a50fd7d5d5a",
+  "purpose": "Campaign adapter and prompt extraction provenance; not a historical replay claim",
+  "files": [
+    {
+      "source": "knowledge/data-build/clinical-concept-mapping/references/concept-mapping-patterns.md",
+      "source_sha256": "35d3218fc1c7bcdf732953a6fb0d22d6bae4a76a46ad20ed79cbd5099b21acbf",
+      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-concept-mapping/references/concept-mapping-patterns.md",
+      "destination_sha256": "35d3218fc1c7bcdf732953a6fb0d22d6bae4a76a46ad20ed79cbd5099b21acbf",
+      "change": "byte-preserved reference matching recorded Context input hashes",
+      "source_commit": "6053b2495a162e9acb7574451f1f83c1b766a906",
+      "source_collection": "retained experiment source"
+    },
+    {
+      "source": "knowledge/data-build/clinical-sql-cohort-construction/references/cohort-construction-patterns.md",
+      "source_sha256": "6ac7a2fe20a713a430508d2fb81faf61196577c8772f475619992f5c5e695374",
+      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-sql-cohort-construction/references/cohort-construction-patterns.md",
+      "destination_sha256": "6ac7a2fe20a713a430508d2fb81faf61196577c8772f475619992f5c5e695374",
+      "change": "byte-preserved domain reference"
+    },
+    {
+      "source": "knowledge/data-build/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md",
+      "source_sha256": "8a4888c8a9c8d6f40739f08e924f66e3774a1f8f8e6a29c3a640dd0559bebea8",
+      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-sql-review-and-repair/references/sql-review-repair-patterns.md",
+      "destination_sha256": "8a4888c8a9c8d6f40739f08e924f66e3774a1f8f8e6a29c3a640dd0559bebea8",
+      "change": "byte-preserved reference matching recorded Context input hashes",
+      "source_commit": "6053b2495a162e9acb7574451f1f83c1b766a906",
+      "source_collection": "retained experiment source"
+    },
+    {
+      "source": "knowledge/data-build/clinical-table-alignment/references/table-alignment-patterns.md",
+      "source_sha256": "11b70f4b5fb4366355032f2021b8af725dbc6a5283b58bba01f30a087849dd30",
+      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-table-alignment/references/table-alignment-patterns.md",
+      "destination_sha256": "11b70f4b5fb4366355032f2021b8af725dbc6a5283b58bba01f30a087849dd30",
+      "change": "byte-preserved domain reference"
+    },
+    {
+      "source": "knowledge/data-build/clinical-table-validation/references/table-validation-patterns.md",
+      "source_sha256": "5434208472d502be03bc31cf35449c5f2ca963e7140b67ed70ec952b3eee55fb",
+      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-table-validation/references/table-validation-patterns.md",
+      "destination_sha256": "5434208472d502be03bc31cf35449c5f2ca963e7140b67ed70ec952b3eee55fb",
+      "change": "byte-preserved domain reference"
+    },
+    {
+      "source": "knowledge/data-build/clinical-temporal-aggregation/references/temporal-aggregation-patterns.md",
+      "source_sha256": "111607dae1063f8bfccc87741dd47869559bee8f748729debb33e71923047abf",
+      "destination": "src/cra_evaluator/resources/experiments/knowledge/clinical-temporal-aggregation/references/temporal-aggregation-patterns.md",
+      "destination_sha256": "111607dae1063f8bfccc87741dd47869559bee8f748729debb33e71923047abf",
+      "change": "byte-preserved domain reference"
+    },
+    {
+      "source": "knowledge/data-build/mimic-data-build-grounding/references/mimic-code-handbook.md",
+      "source_sha256": "e2932fc22705515a3e75fa6086f655dd573a3cebb193504f806832cd060be650",
+      "destination": "src/cra_evaluator/resources/experiments/knowledge/mimic-data-build-grounding/references/mimic-code-handbook.md",
+      "destination_sha256": "e2932fc22705515a3e75fa6086f655dd573a3cebb193504f806832cd060be650",
+      "change": "byte-preserved domain reference"
+    },
+    {
+      "source": "configs/benchmark/framing_phrases.txt",
+      "source_sha256": "e23d5a978241c400bf74d8035ebddba9d086a82fa2e37126ff444830828e204a",
+      "destination": "src/cra_evaluator/resources/experiments/prompts/count_policy.md",
+      "change": "Markdown bullets; identifier policy adapted to standalone submission contract"
+    }
+  ],
+  "behavior_sources": [
+    {
+      "path": "scripts/benchmark/run_codex_campaign.py",
+      "sha256": "4a65f104997ba5368f7155797d08ba844a67f3b7de90cfcc45cfc766354fbb5e"
+    },
+    {
+      "path": "scripts/benchmark/run_claude_code_glm52_campaign.py",
+      "sha256": "7460930c201f76a08ea686ca62a634b66bfe9979a0e945158d44eef111394888"
+    },
+    {
+      "path": "scripts/benchmark/run_claude_code_opus48_campaign.py",
+      "sha256": "16c475c22f26f4c7757b9cb680b56e25a417c45a6f5e30c089a86076c55259c9"
+    },
+    {
+      "path": "scripts/benchmark/run_cra_campaign.py",
+      "sha256": "2630ea75c825fd7bf961794b0f37623df1c774841fce5e8af38539fb199029f7"
+    },
+    {
+      "path": "src/mimic_agent/data_builder/staged/agents.py",
+      "sha256": "ea0b9138b4cb645345da616cacb3893c5ac0f34558c69c40102ff3081e9975c2"
+    }
+  ],
+  "adaptations": [
+    "DOI retrieval replaces pre-parsed paper bundles; output_schema.json replaces private table specifications.",
+    "General and Context share a prompt; Context copies domain references. Official mimic-code is an optional operator-supplied snapshot.",
+    "Prompt paraphrases preserve intent, not byte-identical historical templates. Exact recorded prompts remain in the separate HF experiment evidence appendix.",
+    "The CRA adapter invokes a separately installed engine; it does not implement or substitute the historical three-stage algorithm.",
+    "Scoring runs after agent completion; no historical scores or scorer-only numeric annotations are copied to workspaces.",
+    "Model IDs, commands, repetitions, prompt variants and wall-clock budgets are configurable."
+  ],
+  "historical_prompt_snapshots": [
+    {
+      "path": "docs/historical-prompts/baseline-original.md",
+      "sha256": "41a84e32722cdccc73f0c2695a2f3e6f90a786885471dc541d198d2d046fefe1",
+      "source": "scripts/benchmark/run_codex_campaign.py",
+      "symbol": "_prompt_text",
+      "rendering": "Neutral case/session/agent placeholders, run01, /workspace, exam input layout; source-rendered text otherwise unchanged"
+    },
+    {
+      "path": "docs/historical-prompts/baseline-perturbation_1.md",
+      "sha256": "f190c6532255715a942fe6cb91f394787638e4d55475c3316e03cf8733706f30",
+      "source": "scripts/benchmark/run_codex_campaign.py",
+      "symbol": "_prompt_text",
+      "rendering": "Neutral case/session/agent placeholders, run01, /workspace, exam input layout; source-rendered text otherwise unchanged"
+    },
+    {
+      "path": "docs/historical-prompts/baseline-perturbation_2.md",
+      "sha256": "c9ea1cea8ab9f8fe95a271da951861b8160d1ddc923c10cabf45b5416dbbf5e3",
+      "source": "scripts/benchmark/run_codex_campaign.py",
+      "symbol": "_prompt_text",
+      "rendering": "Neutral case/session/agent placeholders, run01, /workspace, exam input layout; source-rendered text otherwise unchanged"
+    },
+    {
+      "path": "docs/historical-prompts/CohortAgent.md",
+      "sha256": "bcdd7ce6140cf14778481fdc2cad5d800d1b2a8f14cfac41d820addfd45b8db7",
+      "source": "src/mimic_agent/data_builder/staged/agents.py",
+      "symbol": "build_stage_system_prompt",
+      "rendering": "Original system prompt; no run-specific context"
+    },
+    {
+      "path": "docs/historical-prompts/FeatureExtractionAgent.md",
+      "sha256": "3096b6e4e6dc526d09e30bc47635dc465fcbd5c7ae5fe3b988432811fb2c294a",
+      "source": "src/mimic_agent/data_builder/staged/agents.py",
+      "symbol": "build_stage_system_prompt",
+      "rendering": "Original system prompt; no run-specific context"
+    },
+    {
+      "path": "docs/historical-prompts/AssemblyValidationAgent.md",
+      "sha256": "c6af0dd6c9e22bae3bcb0cc28be3651db06dd07daf10f5eb5a63f51540de5f3f",
+      "source": "src/mimic_agent/data_builder/staged/agents.py",
+      "symbol": "build_stage_system_prompt",
+      "rendering": "Original system prompt; no run-specific context"
+    }
+  ],
+  "recorded_context_input_verification": {
+    "gpt_context": {
+      "matched_reference_hashes": 378,
+      "run_manifests": 54
+    },
+    "glm_context": {
+      "matched_reference_hashes": 378,
+      "run_manifests": 54
+    },
+    "opus_context": {
+      "matched_reference_hashes": 378,
+      "run_manifests": 54
+    }
+  }
+}

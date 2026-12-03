@@ -1,7 +1,7 @@
-# CRA benchmark evaluator
+# CRA benchmark toolkit
 
 Prepare one of the 18 tasks in the [CRA dataset](https://huggingface.co/datasets/bingkzhao/CRA),
-run your own agent, and score its patient-level cohort CSV.
+run an agent experiment, and score its patient-level cohort CSV.
 No model API or database is needed by the evaluator.
 The agent needs its own authorized MIMIC-IV access and retrieves the paper via DOI.
 
@@ -9,7 +9,7 @@ The agent needs its own authorized MIMIC-IV access and retrieves the paper via D
 
 This repository is currently private. Repository access and configured SSH keys
 are required for the clone commands below. The default `main` branch contains the
-complete standalone evaluator, tests and packaging tools.
+standalone evaluator, experiment adapters, prompts, batch configs and tests.
 
 ```bash
 git clone git@github.com:BKZhao/cra-benchmark-evaluator.git
@@ -60,5 +60,32 @@ Details are in [the scoring contract](docs/scoring.md).
 `selftest` prepares and scores synthetic submissions for every case. Its numbers
 are installation checks, not agent performance. Tests also cover a correct
 synthetic answer, a wrong feature and a failed cohort gate.
+
+## Run a batch experiment
+
+The toolkit includes General/Context prompts, Codex and Claude Code runners,
+SQL/Python execution tools, all-case batch configs and run-to-score provenance.
+Model names are supplied by you; no historical model is required.
+
+```bash
+source .venv/bin/activate
+pip install -c requirements.lock '.[experiments]'
+cra-eval campaign --dataset ../CRA --config configs/campaigns/codex.json \
+  --output workspaces/codex-batch --dry-run
+# Set CRA_CODEX_MODEL, authenticate Codex and configure read-only MIMIC_PG_* access.
+cra-eval campaign --dataset ../CRA --config configs/campaigns/codex.json \
+  --output workspaces/codex-batch --resume
+```
+
+The example covers all 18 cases, two conditions and three repetitions. Dry-run
+prepares inputs only. Configure agent read isolation in your execution environment;
+the campaign does not provision a sandbox. Each completed run links its actual
+prompt, execution logs, frozen submission, score report and artifact hashes.
+
+The CRA campaign **adapter** is included; its three-stage engine remains an
+external dependency with an explicit bridge contract. It cannot run CRA by itself.
+Source-rendered historical prompts are retained separately from DOI-adapted live
+prompts. See [experiment instructions](docs/experiments.md) for the runner contract,
+conditions, configuration and verification limits.
 
 [Maintainer documentation](docs/README.md)

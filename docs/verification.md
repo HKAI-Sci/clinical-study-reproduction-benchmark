@@ -1,10 +1,38 @@
 # Verification evidence
 
-Owner: benchmark maintainer. Scope: standalone scorer extraction and the 18-case
-DOI-only package. Functional checks use synthetic data; archive checks inspect
-retained experiment records. Neither invokes live agents or MIMIC queries.
+Owner: benchmark maintainer. Scope: experiment toolkit, standalone scorer and
+the 18-case DOI-only package. Functional checks use synthetic data; archive checks
+inspect retained experiment records. No paid agents or MIMIC queries are invoked.
 
-Validated on 2026-11-27 with Python 3.12.3 and the versions in
+The experiment toolkit was validated on 2026-12-03 with Python 3.12.3 and
+[`requirements.lock`](../requirements.lock):
+
+- `python -m pytest -q`: 24 passed. The added tests launch actual local synthetic
+  agent processes through custom, Codex-shaped, Claude-shaped and CRA-request
+  adapters; they verify score 100, failure/timeout denominators, completion events,
+  workspace separation, input changes, resume, concurrent-controller exclusion,
+  submission path checks and artifact tamper detection.
+- Installed CLI: all 18 cases × 3 repeats prepared for both General and Context
+  in the Codex and Claude configurations (108 jobs each); the CRA config prepared
+  54 engine requests. All 270 workspaces exclude scoring reference CSVs. No agent
+  process was launched by these dry runs.
+- The installed scorer completed its synthetic selftest for all 18 cases. The
+  deterministic scoring engine is unchanged by the experiment-toolkit extraction.
+- A local, ephemeral PostgreSQL instance verified that the SQL helper returns
+  synthetic rows and refuses writes in its read-only transaction. The database
+  was stopped after the test. This does not validate a user's MIMIC installation.
+- Seven domain reference files match all 162 historical Context run input
+  manifests: 1,134 matching file hashes. Six historical prompt snapshots were
+  rendered from the retained source code with source hashes recorded.
+- Native CLI help/flags were inspected locally with Codex
+  `0.173.0-alpha.4.1` and Claude Code `2.1.152`. No real model session was executed.
+  The original CRA engine and its DOI/session bridge are external dependencies;
+  only the adapter contract was exercised with a synthetic engine process.
+
+See [experiment instructions](experiments.md) and
+[experiment extraction provenance](experiment-extraction.json) for these boundaries.
+
+The original scorer/data extraction was validated on 2026-11-27 with Python 3.12.3 and the versions in
 [`requirements.lock`](../requirements.lock):
 
 - `python -m pytest -q`: 9 passed. Covers correct score 100, wrong feature score 0,
