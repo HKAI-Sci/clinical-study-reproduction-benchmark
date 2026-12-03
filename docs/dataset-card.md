@@ -157,6 +157,33 @@ missing runs as zero; do not average only successful runs. Invalid submissions
 are rejected by the scorer and count as zero in campaign summaries. See the
 [scoring contract][scoring] for denominators, comparison rules and gate behavior.
 
+## Inputs: how the released protocol differs from the paper
+
+In the paper, each agent received the study's text, figures and tables as
+extracted from its PDF, a description of the database and the reporting
+specification (paper, Section 4). The released protocol gives the agent the
+study's DOI and asks it to retrieve the article itself, because the articles'
+licences do not permit redistributing their text: of the 18 articles, 8 are
+CC BY-NC-ND, 2 are CC BY-NC and 1 has no open licence (see [SOURCES.md](SOURCES.md)). The
+reporting specification reaches the agent as `output_schema.json`, which is
+derived from it; no separate database description is staged.
+
+Scores obtained with the released protocol are therefore not directly comparable
+with the paper's Table 2. The scorer, the specifications and the reference values
+are the same; the paper's runs are documented in [experiment_logs/](experiment_logs/README.md).
+
+Known differences in the released runners, pending code changes that will port
+the paper's code:
+
+- **Pending:** the default timeout is 3600 s per run (`timeout_seconds`); some of
+  the paper's runs took longer.
+- **Pending:** the harness permission settings of the released runners differ
+  from the paper's.
+- **Pending:** the + Context mimic-code snapshot is optional (`--mimic-code`) and
+  not pinned to a revision.
+- **Pending:** the + Context + Procedure staged runtime is not yet included; the
+  released adapter calls an external engine.
+
 ## Configurations and identifiers
 
 The associated paper runs three models, each in three configurations, nine in
