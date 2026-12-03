@@ -1,10 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this benchmark or evaluator, please cite the paper below."
-title: "Clinical Study Reproduction Benchmark: evaluator"
+message: "If you use this benchmark, please cite the paper below."
+title: "Clinical Study Reproduction Benchmark: scorer and dataset tools"
 type: software
 license: Apache-2.0
-# Placeholder address until the public location is final (TBD).
-repository-code: "https://github.com/HKAI-Sci/cra-benchmark-evaluator"
+repository-code: "https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark"
 authors:
   - family-names: Wang
     given-names: Yao

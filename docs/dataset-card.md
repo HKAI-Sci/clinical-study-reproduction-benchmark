@@ -1,6 +1,7 @@
 ---
 language:
   - en
+  - zh
 pretty_name: Clinical Study Reproduction Benchmark
 license: other
 license_name: cra-component-terms
@@ -16,51 +17,50 @@ configs:
 
 # Clinical Study Reproduction Benchmark
 
-The benchmark contains **18 paper-based clinical research tasks**. It evaluates
-whether an agent can turn a published study's methods into a cohort and variables
-derived from **MIMIC-IV 3.1**, then recover the study's Table 1 characteristics.
+The benchmark contains **18 paper-based clinical research tasks**. Each task is
+a published retrospective cohort study on **MIMIC-IV 3.1**; the agent rebuilds
+the study's analytic cohort and the characteristics its Table 1 reports. The
+companion [code repository][code] holds the scorer and the dataset tools.
 
-This repository contains the tasks, output schemas and numerical scoring
-references. The companion [evaluator][evaluator] provides task preparation,
-experiment runners, prompts, batch configurations and deterministic scoring.
-
-Machine identifiers keep their historical names: the `cra-eval` command, the
-`cra_evaluator` package, the `cra-benchmark-evaluator` repository, the `cra-*`
-format labels, and the configuration ids `general`, `context` and `cra`. "CRA"
-(Clinical Research Agent) is the code name of the paper's + Context + Procedure
-system only; it does not name the benchmark.
+The Python package `cra_evaluator` and the `cra-eval` command of the code
+repository keep their historical names. "CRA" (Clinical Research Agent) is the
+code name of the paper's + Context + Procedure system, as in the log arm ids
+such as `gpt_cra`; it does not name the benchmark.
 
 ## Links
 
-The public locations are not final. Until they are, the addresses below, and the
-same addresses in the commands and links of this card, are placeholders (TBD):
-
-- Evaluator: <https://github.com/HKAI-Sci/cra-benchmark-evaluator>
 - Dataset (this repository): <https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark>
+- Code: <https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark>
+- Paper: arXiv identifier TBD (see [Citation](#citation))
 
-[evaluator]: https://github.com/HKAI-Sci/cra-benchmark-evaluator
-[scoring]: https://github.com/HKAI-Sci/cra-benchmark-evaluator/blob/main/docs/scoring.md
-[experiments]: https://github.com/HKAI-Sci/cra-benchmark-evaluator/blob/main/docs/experiments.md
+[code]: https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark
+[scoring]: https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark/blob/main/docs/scoring.md
+[prompts]: https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark/tree/main/docs/historical-prompts
 
-## Task and required resources
+## What this release contains
 
-Each task gives the agent a paper DOI, instructions and an output schema. The
-agent retrieves the paper, interprets eligibility and episode-selection rules,
-derives variables using the specified measurement windows and units, and writes
-`outputs/final_cohort.csv`. It should preserve its SQL, Python code and execution
-logs, and explain its decisions and limitations in `outputs/run_notes.md`.
+- **18 tasks**: each with its task text, the study's DOI and its reporting
+  specification (`table1_spec.json`), from which the output schema given to the
+  agent is derived.
+- **Published reference values**: the whole-cohort Table 1 values of each study,
+  the values the scorer compares, with per-article citation and licence in
+  [SOURCES.md](SOURCES.md).
+- **Scorer and dataset tools** (code repository): the deterministic scorer and
+  the `cra-eval` command, the dataset builder and the scripts that attach and
+  verify the logs.
+- **+ Context material** ([context/](context/README.md)): the handbook and the
+  six reference libraries that the + Context configuration received,
+  byte-preserved and largely in Chinese.
+- **Logs of all 486 paper runs** ([experiment_logs/](experiment_logs/README.md)):
+  sanitised records of 18 studies × 9 configurations × 3 runs, mapped to the
+  paper under [Configurations and logs](#configurations-and-logs).
+- **The paper's prompts** (code repository, [docs/historical-prompts/][prompts]):
+  the General task prompt and the system prompts of the three procedure steps,
+  rendered from the source code with placeholders, kept as records.
 
-Users supply their own agent, available model, credentials, paper access and
-authorized MIMIC-IV database. Use read-only database access. The benchmark does
-not provide a hosted agent or database, and does not require a connection to the
-maintainers' infrastructure. The scorer itself needs neither a model API nor a
-database connection.
-
-## Dataset contents
-
-The `cases` configuration has one `test` split containing 18 tasks. There are no
-training or validation splits. The [case catalog](data/cases.jsonl) lists every
-paper title and DOI and contains these fields:
+The `cases` configuration has one `test` split with the 18 tasks; there are no
+training or validation splits. The [case catalog](data/cases.jsonl) has these
+fields:
 
 | Fields | Meaning |
 | --- | --- |
@@ -68,9 +68,7 @@ paper title and DOI and contains these fields:
 | `paper_title`, `paper_doi` | Study identification and paper retrieval |
 | `question`, `question_path` | Task instructions and their Markdown file |
 | `output_schema_path` | Required submission columns and encodings |
-| `scoring_spec_path`, `reference_path` | Evaluator-only specifications and numerical references |
-
-Each task has the following files:
+| `scoring_spec_path`, `reference_path` | Scorer-only specification and published reference values |
 
 ```text
 benchmark/exam_questions/<case_id>/
@@ -80,65 +78,83 @@ benchmark/exam_questions/<case_id>/
     paper_config/table1_spec.json
     reference/table1.csv
     reference/SOURCE.md
+context/
+  README.md
+  agent_inputs/knowledge/data-build/<pack>/references/*.md
+experiment_logs/
 ```
 
-**The scoring answers are `table1.csv` and `table1_spec.json`.** They contain the
-numerical targets and interpretation rules used by the evaluator. `table1.csv`
+**The scoring answers are `table1.csv` and `table1_spec.json`.** `table1.csv`
 holds only the label and whole-cohort columns of the article's Table 1, the
 published values the scorer compares; all other columns (subgroup columns,
-p-values and any others) are omitted.
-`SOURCE.md` gives the article's citation, licence and the changes made, and the
-root [SOURCES.md](SOURCES.md) lists all 18. The answers are not a gold
-patient-level cohort, a reference SQL solution or an agent trajectory.
-The root `SHA256SUMS` verifies the task package. Paper PDFs, full text, figures
-and MIMIC-IV patient records are not distributed.
+p-values and any others) are omitted. `SOURCE.md` gives the article's citation,
+licence and the changes made. The answers are not a gold patient-level cohort, a
+reference SQL solution or an agent trajectory. The root `SHA256SUMS` verifies the
+tasks and `context/`; `experiment_logs/` has its own.
 
-## Run one task
+## What it does not contain
 
-The following example uses Python 3.12. Git LFS support is needed to download the
-optional experiment archives.
+- **The agent runtimes of the paper's three configurations.** General ran Codex
+  (GPT-5.5) or the Claude Agent SDK (GLM-5.2, Opus-4.8); + Context added the
+  material in `context/`; + Context + Procedure ran a staged pipeline described
+  in the paper's Appendix H, with every prompt in Appendix I. None of these
+  runtimes is released as code, and the procedure engine is not included.
+- **MIMIC-IV data.** Users need their own credentialed access through PhysioNet.
+- **Article text.** Paper PDFs, full text and figures are not distributed.
+- **The mimic-code snapshot** that the paper's + Context runs also received; it
+  is public and MIT-licensed, and `context/README.md` pins its commit.
+
+## Test your own agent
+
+Prepare a task, let your agent build the cohort, then score it. The example
+uses Python 3.12. Git LFS is needed only for the log archives.
 
 ```bash
 git clone https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark dataset
-git clone https://github.com/HKAI-Sci/cra-benchmark-evaluator.git
-cd cra-benchmark-evaluator
+git clone https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark.git code
+cd code
 python3.12 -m venv .venv
 .venv/bin/pip install -c requirements.lock .
 .venv/bin/cra-eval validate --dataset ../dataset
 .venv/bin/cra-eval prepare --dataset ../dataset --case acag-cirrhosis \
   --workspace workspaces/acag-cirrhosis
-```
-
-Run your agent in the prepared workspace. Follow its `question.md` and
-`agent_inputs/output_schema.json`. Each CSV row represents a cohort member, with
-unique `subject_id,hadm_id,stay_id` keys and the declared variable and grouping
-columns. `subject_id` is required on every row; `hadm_id` and `stay_id` may be
-blank where the study's unit of analysis does not define them. Continuous values
-are numeric; categorical per-level variables use 0/1 indicators. Leave
-unavailable measurements empty rather than fabricating records or values.
-
-After the agent finishes, freeze the submission and score it:
-
-```bash
+# Run your agent in workspaces/acag-cirrhosis, following question.md.
 .venv/bin/cra-eval score --dataset ../dataset --case acag-cirrhosis \
   --submission workspaces/acag-cirrhosis/outputs/final_cohort.csv \
   --output results/acag-cirrhosis
 ```
 
-The result is `results/acag-cirrhosis/cohort_score.json`. Use fresh output
-directories for new runs. Keep submissions, query results and raw execution logs
-inside your authorized environment; the toolkit does not automatically upload
-them.
+The prepared workspace holds the task text with the study's DOI (`question.md`)
+and the output schema (`agent_inputs/output_schema.json`). Give the agent only
+that workspace and authorized data and tools; keep `scoring_inputs/`,
+`experiment_logs/`, other submissions and score reports out of its reach.
+`prepare` does not provide a sandbox. To give your agent the + Context material,
+copy `context/agent_inputs/knowledge/` into the workspace's `agent_inputs/` and
+add the mimic-code snapshot described in `context/README.md`.
 
-Give the agent only its prepared workspace and authorized data/tools. Keep
-`scoring_inputs/`, `experiment_logs/`, other submissions and score reports outside
-its accessible environment. Task preparation separates inputs, but does not
-provide a sandbox; the runner's execution environment must enforce read isolation.
+**Inputs.** The paper's agents received the study's extracted text, figures and
+tables, a description of the database and the compiled reporting specification
+(paper, Section 4). The release gives the DOI instead of the text, because the
+articles' licences do not permit redistributing it (of the 18 articles, 8 are
+CC BY-NC-ND, 2 are CC BY-NC and 1 has no open licence; see
+[SOURCES.md](SOURCES.md)), and gives the specification as the output schema.
+Scores obtained this way are therefore not directly comparable with the paper's
+Table 2. The scorer, the specifications and the reference values are the same
+as the paper's.
+
+**Submission.** Each CSV row is a cohort member with unique
+`subject_id,hadm_id,stay_id` keys and the declared variable and grouping columns.
+`subject_id` is required on every row; `hadm_id` and `stay_id` may be blank where
+the study's unit of analysis does not define them, as in the paper's scorer.
+Continuous values are numeric; categorical per-level variables use 0/1
+indicators. Leave unavailable measurements empty rather than fabricating records
+or values. The result is `results/acag-cirrhosis/cohort_score.json`; keep
+submissions and reports inside your authorized environment.
 
 ## Scoring and reporting
 
-The evaluator recomputes summary statistics from the submitted CSV. It uses no
-LLM judge.
+The scorer recomputes summary statistics from the submitted CSV. It uses no LLM
+judge.
 
 1. **Stage 1, delivery (cohort gate):** check cohort size, age and sex against
    available reference evidence. Cohort size must be within ±10%. Major
@@ -151,98 +167,40 @@ LLM judge.
 3. **Final score:** Table 1 feature F1 on a 0–100 scale, with zero credit when the
    cohort gate blocks credit. The report also retains diagnostic comparisons.
 
-For an overall benchmark result, evaluate all 18 tasks with a fixed agent
-configuration. Report per-task scores, the arithmetic mean, completion counts,
-model and tool versions, data-access terms and resource budgets. Count failed or
-missing runs as zero; do not average only successful runs. Invalid submissions
-are rejected by the scorer and count as zero in campaign summaries. See the
+For an overall result, evaluate all 18 tasks with a fixed agent configuration.
+Report per-task scores, the arithmetic mean, completion counts, model and tool
+versions, data-access terms and resource budgets. Count failed, missing or
+invalid runs as zero; do not average only successful runs. See the
 [scoring contract][scoring] for denominators, comparison rules and gate behavior.
 
-## Inputs: how the released protocol differs from the paper
+## Configurations and logs
 
-In the paper, each agent received the study's text, figures and tables as
-extracted from its PDF, a description of the database and the reporting
-specification (paper, Section 4). The released protocol gives the agent the
-study's DOI and asks it to retrieve the article itself, because the articles'
-licences do not permit redistributing their text: of the 18 articles, 8 are
-CC BY-NC-ND, 2 are CC BY-NC and 1 has no open licence (see [SOURCES.md](SOURCES.md)). The
-reporting specification reaches the agent as `output_schema.json`, which is
-derived from it; no separate database description is staged.
-
-Scores obtained with the released protocol are therefore not directly comparable
-with the paper's Table 2. The scorer, the specifications and the reference values
-are the same; the paper's runs are documented in [experiment_logs/](experiment_logs/README.md).
-
-Known differences in the released runners, pending code changes that will port
-the paper's code:
-
-- **Pending:** the default timeout is 3600 s per run (`timeout_seconds`); some of
-  the paper's runs took longer.
-- **Pending:** the harness permission settings of the released runners differ
-  from the paper's.
-- **Pending:** the + Context mimic-code snapshot is optional (`--mimic-code`) and
-  not pinned to a revision.
-- **Pending:** the + Context + Procedure staged runtime is not yet included; the
-  released adapter calls an external engine.
-
-## Configurations and identifiers
-
-The associated paper runs three models, each in three configurations, nine in
-all: **General** (a general-purpose coding-agent harness), **+ Context** (the same
+The paper runs three models, each in three configurations, nine in all:
+**General** (a general-purpose coding-agent harness), **+ Context** (the same
 harness plus curated domain material) and **+ Context + Procedure** (the same
-material plus a staged procedure with an enforced cohort gate). The paper's
-harnesses are Codex for GPT-5.5 General and + Context, and the Claude Agent SDK
-for GLM-5.2 and Opus-4.8 General and + Context; + Context + Procedure runs all
-three models on a staged runtime built on the Claude Agent SDK.
+material plus a staged procedure with an enforced cohort gate).
 
-| Log arm id | Paper configuration | Model | Harness in the paper | `system` in runs.jsonl | Released campaign arm (`condition`) |
-| --- | --- | --- | --- | --- | --- |
-| `glm_general` | General | GLM-5.2 | Claude Agent SDK | `GLM` | `claude-general` in `configs/campaigns/claude.json` (`general`) |
-| `glm_context` | + Context | GLM-5.2 | Claude Agent SDK | `GLM-Context` | `claude-context` in `configs/campaigns/claude.json` (`context`) |
-| `glm_cra` | + Context + Procedure | GLM-5.2 | Staged runtime on the Claude Agent SDK | `CRA` | `cra` in `configs/campaigns/cra.json` (`cra`) |
-| `gpt_general` | General | GPT-5.5 | Codex | `Codex` | `codex-general` in `configs/campaigns/codex.json` (`general`) |
-| `gpt_context` | + Context | GPT-5.5 | Codex | `Codex-Context` | `codex-context` in `configs/campaigns/codex.json` (`context`) |
-| `gpt_cra` | + Context + Procedure | GPT-5.5 | Staged runtime on the Claude Agent SDK | `CRA-GPT55` | `cra` in `configs/campaigns/cra.json` (`cra`) |
-| `opus_general` | General | Opus-4.8 | Claude Agent SDK | `Opus48` | `claude-general` in `configs/campaigns/claude.json` (`general`) |
-| `opus_context` | + Context | Opus-4.8 | Claude Agent SDK | `Opus48-Context` | `claude-context` in `configs/campaigns/claude.json` (`context`) |
-| `opus_cra` | + Context + Procedure | Opus-4.8 | Staged runtime on the Claude Agent SDK | `CRA-Opus48` | `cra` in `configs/campaigns/cra.json` (`cra`) |
+| Log arm id | Paper configuration | Model | Harness in the paper | `system` in runs.jsonl |
+| --- | --- | --- | --- | --- |
+| `glm_general` | General | GLM-5.2 | Claude Agent SDK | `GLM` |
+| `glm_context` | + Context | GLM-5.2 | Claude Agent SDK | `GLM-Context` |
+| `glm_cra` | + Context + Procedure | GLM-5.2 | Staged runtime on the Claude Agent SDK | `CRA` |
+| `gpt_general` | General | GPT-5.5 | Codex | `Codex` |
+| `gpt_context` | + Context | GPT-5.5 | Codex | `Codex-Context` |
+| `gpt_cra` | + Context + Procedure | GPT-5.5 | Staged runtime on the Claude Agent SDK | `CRA-GPT55` |
+| `opus_general` | General | Opus-4.8 | Claude Agent SDK | `Opus48` |
+| `opus_context` | + Context | Opus-4.8 | Claude Agent SDK | `Opus48-Context` |
+| `opus_cra` | + Context + Procedure | Opus-4.8 | Staged runtime on the Claude Agent SDK | `CRA-Opus48` |
 
-The log arm ids name the archives and run keys of `experiment_logs/`. The
-`condition` field of a campaign arm in the evaluator selects the configuration:
-`general` is General, `context` is + Context and `cra` is + Context + Procedure.
-The released campaign configurations take the model from an environment
-variable, so one campaign arm serves every model run in that harness.
-
-## Experiment runners
-
-The evaluator supports Codex, Claude and custom command runners; its `claude`
-runner launches the `claude` command-line program. **General** uses the task and
-workspace tools; **+ Context** adds seven domain references. Prompts, SQL/Python
-tools, batch settings and submission-to-score evidence are included. Example
-Codex and Claude campaigns cover 18 tasks, two configurations and three
-repetitions. Users select their own available models; no historical model is
-required.
-
-The + Context + Procedure campaign adapter is also included, but the staged
-runtime and its bridge are external dependencies; the adapter alone cannot run
-that configuration. See the [experiment guide][experiments] for configuration,
-prompt variants, execution and integrity checks.
-
-## Separate experiment evidence
-
-The optional [experiment logs](experiment_logs/README.md) support tracing the
-associated paper's experimental trajectories to retained source artifacts. They
-cover 18 studies × 9 configurations × 3 runs: **486 runs**, comprising 324
-interaction event streams and 162 sets of + Context + Procedure stage artifacts.
-They are not required to evaluate another agent and must not be exposed during
-its task.
-
-Use `experiment_logs/runs.jsonl` to locate a run, then its indexed archive and
-member file. Each record names its `paper_configuration` and `paper_model`. Released and source hashes connect sanitized records to privately
-retained originals. Cite the dataset revision, `run_key`, member path and
-line/event range when referring to a trajectory. These are sanitized evidence
-records, not exact execution replays; the appendix documents omissions and
-unavailable metadata and has its own `SHA256SUMS`.
+The log arm ids name the archives and run keys of `experiment_logs/`. The logs
+comprise 324 interaction event streams (General and + Context) and 162 sets of
+stage artifacts (+ Context + Procedure). Use `experiment_logs/runs.jsonl` to
+locate a run; each record names its `paper_configuration` and `paper_model`.
+Cite the dataset revision, `run_key`, member path and line or event range when
+referring to a trajectory. These are sanitised records, not exact execution
+replays; [experiment_logs/README.md](experiment_logs/README.md) documents the
+omissions and unavailable metadata. They are not needed to evaluate another
+agent and must not be exposed during its task.
 
 ## Interpretation and limitations
 
@@ -254,8 +212,8 @@ and access terms can affect results and should be reported.
 
 The 18 tasks are a fixed test collection, not a representative sample of all
 clinical research. Keep evaluation references out of agent development inputs
-when reporting held-out performance. Toolkit synthetic selftests check
-installation and scoring behavior; their scores are not agent benchmark results.
+when reporting held-out performance. Synthetic selftests check installation and
+scoring behavior; their scores are not agent benchmark results.
 
 ## Citation
 
@@ -279,9 +237,10 @@ Department of Automation, Tsinghua University.
 
 ## Terms
 
-See [component terms](LICENSE). The code and task scaffolding (task instructions,
-output schemas, scoring specifications) and the released experiment records use
-Apache-2.0. The published reference values are facts reported in the cited
-articles; they are not under Apache-2.0 and are reproduced with attribution
-under each article's own licence, listed in [SOURCES.md](SOURCES.md). Paper
-access and MIMIC-IV use remain subject to their own terms.
+See [component terms](LICENSE). The task scaffolding (task instructions, output
+schemas, scoring specifications), the + Context documents in `context/` and the
+released experiment records use Apache-2.0. The published reference values are
+facts reported in the cited articles; they are not under Apache-2.0 and are
+reproduced with attribution under each article's own licence, listed in
+[SOURCES.md](SOURCES.md). Paper access and MIMIC-IV use remain subject to their
+own terms.

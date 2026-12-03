@@ -1,40 +1,60 @@
-# Clinical Study Reproduction Benchmark: evaluator
+# Clinical Study Reproduction Benchmark: scorer and dataset tools
 
 The Clinical Study Reproduction Benchmark has 18 tasks. Each task is a published
 retrospective cohort study on MIMIC-IV; the agent rebuilds the study's analytic
 cohort and the characteristics its Table 1 reports. This repository holds the
-evaluator: task preparation, the deterministic scorer, the runners for each
-configuration and the tests. The tasks and reference values are in the
-[benchmark dataset][dataset].
+scorer and the dataset tools. The tasks, the reference values, the + Context
+material and the logs of the paper's runs are in the [dataset][dataset].
 
-Prepare one of the 18 tasks, run an agent, and score its patient-level cohort CSV.
-No model API or database is needed by the evaluator. The agent needs its own
-authorized MIMIC-IV access and retrieves the article via its DOI.
-
-Machine identifiers keep their historical names: the `cra-eval` command, the
-`cra_evaluator` package, the `cra-benchmark-evaluator` repository, the `cra-*`
-format labels, and the configuration ids `general`, `context` and `cra`. "CRA"
-(Clinical Research Agent) is the code name of the paper's + Context + Procedure
-system only; it does not name the benchmark.
+The Python package `cra_evaluator` and the `cra-eval` command keep their
+historical names. "CRA" (Clinical Research Agent) is the code name of the
+paper's + Context + Procedure system, as in the log arm ids such as `gpt_cra`;
+it does not name the benchmark.
 
 ## Links
 
-The public locations are not final. Until they are, the addresses below, and the
-same addresses in the commands and links of this document, are placeholders (TBD):
-
-- Evaluator (this repository): <https://github.com/HKAI-Sci/cra-benchmark-evaluator>
+- Code (this repository): <https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark>
 - Dataset: <https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark>
+- Paper: arXiv identifier TBD (see [Citation](#citation))
 
 [dataset]: https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark
 
+## What this release contains
+
+- **18 tasks** (dataset): each with its task text, the study's DOI and its
+  reporting specification (`table1_spec.json`), from which the output schema
+  given to the agent is derived.
+- **Published reference values** (dataset): the whole-cohort Table 1 values of
+  each study, the values the scorer compares, with per-article citation and
+  licence in `SOURCES.md`.
+- **Scorer and dataset tools** (this repository): the deterministic scorer and
+  the `cra-eval` command, the dataset builder and the scripts that attach and
+  verify the logs.
+- **+ Context material** (dataset, `context/`): the handbook and the six
+  reference libraries that the + Context configuration received, byte-preserved.
+- **Logs of all 486 paper runs** (dataset, `experiment_logs/`): sanitised
+  records of 18 studies × 9 configurations × 3 runs. The table under
+  [Configurations and logs](#configurations-and-logs) maps them to the paper.
+- **The paper's prompts** (this repository, [docs/historical-prompts/](docs/historical-prompts/)):
+  the General task prompt and the system prompts of the three procedure steps,
+  rendered from the source code with placeholders, kept as records.
+
+## What it does not contain
+
+- **The agent runtimes of the paper's three configurations.** General ran Codex
+  (GPT-5.5) or the Claude Agent SDK (GLM-5.2, Opus-4.8); + Context added the
+  material in the dataset's `context/`; + Context + Procedure ran a staged
+  pipeline described in the paper's Appendix H, with every prompt in Appendix I.
+  None of these runtimes is released as code, and the procedure engine is not
+  included.
+- **MIMIC-IV data.** Users need their own credentialed access through PhysioNet.
+- **Article text.** Paper PDFs, full text and figures are not distributed.
+
 ## Install and get the benchmark
 
-The default `main` branch contains the standalone evaluator, experiment adapters,
-prompts, batch configurations and tests.
-
 ```bash
-git clone https://github.com/HKAI-Sci/cra-benchmark-evaluator.git
-cd cra-benchmark-evaluator
+git clone https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark.git
+cd clinical-study-reproduction-benchmark
 python3.12 -m venv .venv
 .venv/bin/pip install -c requirements.lock .
 git clone https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark ../dataset
@@ -42,13 +62,12 @@ git clone https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-b
 .venv/bin/cra-eval list --dataset ../dataset
 ```
 
-The dataset contains tasks, output schemas and scorer-only numerical annotations.
-It does not contain paper PDFs, full text, clinical records, or historical scores.
-The separate `experiment_logs/` appendix provides sanitized evidence of the paper's
-recorded runs. It is optional for evaluation and must not be exposed to your agent.
-Git LFS is needed to download its archives.
+Git LFS is needed only for the log archives in `experiment_logs/`, which are
+optional for evaluation and must not be exposed to an agent under evaluation.
 
-## Run your agent and score it
+## Test your own agent
+
+Prepare a task, let your agent build the cohort, then score it.
 
 ```bash
 .venv/bin/cra-eval prepare --dataset ../dataset --case acag-cirrhosis --workspace workspaces/acag-cirrhosis
@@ -59,21 +78,39 @@ Git LFS is needed to download its archives.
   --output results/acag-cirrhosis
 ```
 
-Use a fresh workspace/output directory for each run. Expose only the prepared
-workspace and authorized data/tools to the agent. `prepare` copies no scoring
-reference, but does not sandbox your agent: enforce isolation in your runner.
-The evaluator runs locally; submissions and reports can contain patient data and
-should remain in your authorized environment.
+`prepare` writes the task text with the study's DOI (`question.md`), the output
+schema (`agent_inputs/output_schema.json`), the study's title and DOI
+(`agent_inputs/paper.json`) and empty `outputs/`, `sql/`, `python/`, `logs/`
+and `tables/` folders. It copies no scoring reference, but it does not sandbox
+your agent: expose only the workspace and authorized data and tools, and keep
+`scoring_inputs/`, `experiment_logs/` and score reports out of reach. Use a fresh
+workspace and output directory for each run. The scorer runs locally and needs
+neither a model API nor a database; submissions and reports can contain patient
+data and should stay in your authorized environment.
 
-Each CSV row is a cohort member with unique `subject_id,hadm_id,stay_id` keys
-and the case's required variable columns. `subject_id` is required on every row;
-`hadm_id` and `stay_id` may be blank where the study's unit of analysis does not
-define them. Missing measurements remain empty, never fabricated. The report is
-`cohort_score.json`: `total_score` is 0–100, the Table 1 feature F1 after the
-Stage 1 cohort gate; `blank_key_counts` reports the rows with a blank `hadm_id`
-or `stay_id`. Stage 1 checks delivery (cohort size, age and sex); Stage 2 scores
-fidelity (agreement with the published whole-cohort Table 1 values).
-Details are in [the scoring contract](docs/scoring.md).
+To give your agent the + Context material, copy the dataset's
+`context/agent_inputs/knowledge/` into the workspace's `agent_inputs/` and add
+the mimic-code snapshot described in `context/README.md`.
+
+**Inputs.** The paper's agents received the study's extracted text, figures and
+tables, a description of the database and the compiled reporting specification
+(paper, Section 4). The release gives the DOI instead of the text, because the
+articles' licences do not permit redistributing it (of the 18 articles, 8 are
+CC BY-NC-ND, 2 are CC BY-NC and 1 has no open licence; see `SOURCES.md` in the
+dataset), and gives the specification as the output schema. Scores obtained this
+way are therefore not directly comparable with the paper's Table 2. The scorer,
+the specifications and the reference values are the same as the paper's.
+
+**Submission and score.** Each CSV row is a cohort member with unique
+`subject_id,hadm_id,stay_id` keys and the task's variable columns. `subject_id`
+is required on every row; `hadm_id` and `stay_id` may be blank where the study's
+unit of analysis does not define them, as in the paper's scorer. Missing
+measurements stay empty, never fabricated. The report is `cohort_score.json`:
+Stage 1 checks delivery (cohort size, age and sex), Stage 2 scores fidelity
+(agreement with the published whole-cohort Table 1 values), and `total_score`
+is the Table 1 feature F1 on a 0–100 scale, zero when the Stage 1 cohort gate
+blocks credit. `blank_key_counts` reports the rows with a blank `hadm_id` or
+`stay_id`. Details are in [the scoring contract](docs/scoring.md).
 
 ## Check the installation
 
@@ -83,98 +120,36 @@ Details are in [the scoring contract](docs/scoring.md).
 .venv/bin/python -m pytest -q
 ```
 
-`selftest` prepares and scores synthetic submissions for every case. Its numbers
-are installation checks, not agent performance. Tests also cover a correct
-synthetic answer, a wrong feature and a failed cohort gate.
+`selftest` prepares and scores synthetic submissions for every task. Its numbers
+are installation checks, not agent performance.
 
-## Inputs: how the released protocol differs from the paper
+The `cra-eval` commands are `validate`, `list`, `prepare`, `score` and
+`selftest`. Maintainers rebuild the dataset with `scripts/build_dataset.py` and
+attach and verify the logs with `scripts/attach_experiment_logs.py` and
+`scripts/verify_experiment_logs.py` ([maintainer documentation](docs/README.md)).
 
-In the paper, each agent received the study's text, figures and tables as
-extracted from its PDF, a description of the database and the reporting
-specification (paper, Section 4). The released protocol gives the agent the
-study's DOI and asks it to retrieve the article itself, because the articles'
-licences do not permit redistributing their text: of the 18 articles, 8 are
-CC BY-NC-ND, 2 are CC BY-NC and 1 has no open licence (see `SOURCES.md` in the dataset). The
-reporting specification reaches the agent as `output_schema.json`, which is
-derived from it; no separate database description is staged.
-
-Scores obtained with the released protocol are therefore not directly comparable
-with the paper's Table 2. The scorer, the specifications and the reference values
-are the same; the paper's runs are documented in the dataset's `experiment_logs/`.
-
-Known differences in the released runners, pending code changes that will port
-the paper's code:
-
-- **Pending:** the default timeout is 3600 s per run (`timeout_seconds`); some of
-  the paper's runs took longer.
-- **Pending:** the harness permission settings of the released runners differ
-  from the paper's.
-- **Pending:** the + Context mimic-code snapshot is optional (`--mimic-code`) and
-  not pinned to a revision.
-- **Pending:** the + Context + Procedure staged runtime is not yet included; the
-  released adapter calls an external engine.
-
-## Configurations and identifiers
+## Configurations and logs
 
 The paper runs three models, each in three configurations, nine in all:
 **General** (a general-purpose coding-agent harness), **+ Context** (the same
 harness plus curated domain material) and **+ Context + Procedure** (the same
-material plus a staged procedure with an enforced cohort gate). The paper's
-harnesses are Codex for GPT-5.5 General and + Context, and the Claude Agent SDK
-for GLM-5.2 and Opus-4.8 General and + Context; + Context + Procedure runs all
-three models on a staged runtime built on the Claude Agent SDK.
+material plus a staged procedure with an enforced cohort gate).
 
-| Log arm id | Paper configuration | Model | Harness in the paper | `system` in runs.jsonl | Released campaign arm (`condition`) |
-| --- | --- | --- | --- | --- | --- |
-| `glm_general` | General | GLM-5.2 | Claude Agent SDK | `GLM` | `claude-general` in `configs/campaigns/claude.json` (`general`) |
-| `glm_context` | + Context | GLM-5.2 | Claude Agent SDK | `GLM-Context` | `claude-context` in `configs/campaigns/claude.json` (`context`) |
-| `glm_cra` | + Context + Procedure | GLM-5.2 | Staged runtime on the Claude Agent SDK | `CRA` | `cra` in `configs/campaigns/cra.json` (`cra`) |
-| `gpt_general` | General | GPT-5.5 | Codex | `Codex` | `codex-general` in `configs/campaigns/codex.json` (`general`) |
-| `gpt_context` | + Context | GPT-5.5 | Codex | `Codex-Context` | `codex-context` in `configs/campaigns/codex.json` (`context`) |
-| `gpt_cra` | + Context + Procedure | GPT-5.5 | Staged runtime on the Claude Agent SDK | `CRA-GPT55` | `cra` in `configs/campaigns/cra.json` (`cra`) |
-| `opus_general` | General | Opus-4.8 | Claude Agent SDK | `Opus48` | `claude-general` in `configs/campaigns/claude.json` (`general`) |
-| `opus_context` | + Context | Opus-4.8 | Claude Agent SDK | `Opus48-Context` | `claude-context` in `configs/campaigns/claude.json` (`context`) |
-| `opus_cra` | + Context + Procedure | Opus-4.8 | Staged runtime on the Claude Agent SDK | `CRA-Opus48` | `cra` in `configs/campaigns/cra.json` (`cra`) |
+| Log arm id | Paper configuration | Model | Harness in the paper | `system` in runs.jsonl |
+| --- | --- | --- | --- | --- |
+| `glm_general` | General | GLM-5.2 | Claude Agent SDK | `GLM` |
+| `glm_context` | + Context | GLM-5.2 | Claude Agent SDK | `GLM-Context` |
+| `glm_cra` | + Context + Procedure | GLM-5.2 | Staged runtime on the Claude Agent SDK | `CRA` |
+| `gpt_general` | General | GPT-5.5 | Codex | `Codex` |
+| `gpt_context` | + Context | GPT-5.5 | Codex | `Codex-Context` |
+| `gpt_cra` | + Context + Procedure | GPT-5.5 | Staged runtime on the Claude Agent SDK | `CRA-GPT55` |
+| `opus_general` | General | Opus-4.8 | Claude Agent SDK | `Opus48` |
+| `opus_context` | + Context | Opus-4.8 | Claude Agent SDK | `Opus48-Context` |
+| `opus_cra` | + Context + Procedure | Opus-4.8 | Staged runtime on the Claude Agent SDK | `CRA-Opus48` |
 
-The log arm ids name the archives and run keys of `experiment_logs/` in the
-dataset. The `condition` field of a campaign arm selects the configuration:
-`general` is General, `context` is + Context and `cra` is + Context + Procedure.
-The released configurations take the model from an environment variable, so one
-campaign arm serves every model run in that harness. The released `claude` runner
-launches the `claude` command-line program.
-
-## Run a batch experiment
-
-The toolkit includes General and + Context prompts, Codex and Claude runners,
-SQL/Python execution tools, all-case batch configurations and run-to-score
-provenance. Model names are supplied by you; no historical model is required.
-
-```bash
-source .venv/bin/activate
-pip install -c requirements.lock '.[experiments]'
-cra-eval campaign --dataset ../dataset --config configs/campaigns/codex.json \
-  --output workspaces/codex-batch --dry-run
-# Set CRA_CODEX_MODEL, authenticate Codex and configure read-only MIMIC_PG_* access.
-cra-eval campaign --dataset ../dataset --config configs/campaigns/codex.json \
-  --output workspaces/codex-batch --resume
-```
-
-The example covers all 18 cases, two configurations and three repetitions. Dry-run
-prepares inputs only. Configure agent read isolation in your execution environment;
-the campaign does not provision a sandbox. Each completed run links its actual
-prompt, execution logs, frozen submission, score report and artifact hashes.
-
-The + Context + Procedure campaign **adapter** is included; the staged runtime
-itself remains an external dependency with an explicit bridge contract, and the
-adapter cannot run that configuration by itself. Source-rendered historical
-prompts are retained separately from DOI-adapted live prompts. See
-[experiment instructions](docs/experiments.md) for the runner contract,
-configurations and verification limits.
-
-The seven domain references staged by + Context are byte-preserved historical
-inputs: they match the recorded input hashes of the paper's + Context runs and
-are written largely in Chinese, with English technical terms. They are kept
-unchanged rather than translated; `.gitattributes` preserves their bytes.
+The log arm ids name the archives and run keys of the dataset's
+`experiment_logs/`; each record in its `runs.jsonl` also carries
+`paper_configuration` and `paper_model`.
 
 ## Citation
 
@@ -198,4 +173,10 @@ Department of Automation, Tsinghua University.
 
 The repository's [CITATION.cff](CITATION.cff) carries the same entry.
 
-[Maintainer documentation](docs/README.md)
+## Licence
+
+The code and the + Context documents in this repository are released under the
+[Apache License 2.0](LICENSE). The dataset's `LICENSE` gives the terms of its
+components: the published reference values are reproduced with attribution under
+each article's own licence. MIMIC-IV and the articles remain subject to their
+own terms.

@@ -7,8 +7,8 @@ benchmark tasks and scoring references are outside this directory. Neither
 evaluation. The main dataset viewer remains the 18-task catalog.
 
 The archive covers **18 studies × 9 configurations × 3 runs = 486 runs**:
-324 General and + Context runs have interaction event streams; 162
-+ Context + Procedure runs have stage prompts, responses, status records and code
+324 General and + Context runs have interaction event streams; the 162 runs
+of + Context + Procedure have stage prompts, responses, status records and code
 artifacts. Stage records are not complete event streams like those of the other
 configurations. Available attempts and failures are retained.
 
@@ -61,10 +61,9 @@ next to `arm_id` and `system`.
 | `opus_cra` | + Context + Procedure | Opus-4.8 | Staged runtime on the Claude Agent SDK | `CRA-Opus48` | 54 | Stage artifacts | [Download](archives/opus_cra.tar.gz) |
 
 This directory has its own `SHA256SUMS`. Check the downloaded appendix with
-`sha256sum -c SHA256SUMS` from this directory. The evaluator repository also provides
-[`scripts/verify_experiment_logs.py`](https://github.com/HKAI-Sci/cra-benchmark-evaluator/blob/main/scripts/verify_experiment_logs.py)
-to verify all members and run links (this address is a placeholder until the
-public location is final; see the dataset README's Links section).
+`sha256sum -c SHA256SUMS` from this directory. The code repository also provides
+[`scripts/verify_experiment_logs.py`](https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark/blob/main/scripts/verify_experiment_logs.py)
+to verify all members and run links.
 These optional files are not listed in the benchmark's root `SHA256SUMS`;
 evaluation works without downloading them.
 

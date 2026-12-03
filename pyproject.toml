@@ -12,8 +12,8 @@ license = "Apache-2.0"
 dependencies = ["numpy>=1.26,<2", "pandas>=2,<3", "scipy>=1.10,<2"]
 
 [project.urls]
-Repository = "https://github.com/HKAI-Sci/cra-benchmark-evaluator"
-Documentation = "https://github.com/HKAI-Sci/cra-benchmark-evaluator/blob/main/README.md"
+Repository = "https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark"
+Documentation = "https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark/blob/main/README.md"
 Dataset = "https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark"
 
 [project.optional-dependencies]
