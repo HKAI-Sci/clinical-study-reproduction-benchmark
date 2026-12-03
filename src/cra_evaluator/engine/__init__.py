@@ -1,1 +1,1 @@
-"""CRA benchmark evaluation component."""
+"""Clinical Study Reproduction Benchmark evaluation component."""
