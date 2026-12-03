@@ -256,6 +256,26 @@ clinical research. Keep evaluation references out of agent development inputs
 when reporting held-out performance. Toolkit synthetic selftests check
 installation and scoring behavior; their scores are not agent benchmark results.
 
+## Citation
+
+If you use the benchmark, please cite the paper (arXiv identifier TBD):
+
+```bibtex
+@misc{wang2026beyondcompetence,
+  title         = {Beyond Competence: On the Delegability of Expert Work to {AI} Agents ---
+                   A Study in Clinical Research},
+  author        = {Wang, Yao and Zhao, Bingkun and Yan, Jun},
+  year          = {2026},
+  archivePrefix = {arXiv},
+  eprint        = {TBD},
+  note          = {arXiv identifier TBD}
+}
+```
+
+Yao Wang, Bingkun Zhao and Jun Yan are with the Hong Kong Institute of AI for
+Science (HKAI-sci), City University of Hong Kong; Yao Wang is also with the
+Department of Automation, Tsinghua University.
+
 ## Terms
 
 See [component terms](LICENSE). The code and task scaffolding (task instructions,

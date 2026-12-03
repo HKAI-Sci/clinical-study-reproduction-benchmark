@@ -176,4 +176,26 @@ inputs: they match the recorded input hashes of the paper's + Context runs and
 are written largely in Chinese, with English technical terms. They are kept
 unchanged rather than translated; `.gitattributes` preserves their bytes.
 
+## Citation
+
+If you use the benchmark, please cite the paper (arXiv identifier TBD):
+
+```bibtex
+@misc{wang2026beyondcompetence,
+  title         = {Beyond Competence: On the Delegability of Expert Work to {AI} Agents ---
+                   A Study in Clinical Research},
+  author        = {Wang, Yao and Zhao, Bingkun and Yan, Jun},
+  year          = {2026},
+  archivePrefix = {arXiv},
+  eprint        = {TBD},
+  note          = {arXiv identifier TBD}
+}
+```
+
+Yao Wang, Bingkun Zhao and Jun Yan are with the Hong Kong Institute of AI for
+Science (HKAI-sci), City University of Hong Kong; Yao Wang is also with the
+Department of Automation, Tsinghua University.
+
+The repository's [CITATION.cff](CITATION.cff) carries the same entry.
+
 [Maintainer documentation](docs/README.md)

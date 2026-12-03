@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or evaluator, please cite the paper below."
+title: "Clinical Study Reproduction Benchmark: evaluator"
+type: software
+license: Apache-2.0
+# Placeholder address until the public location is final (TBD).
+repository-code: "https://github.com/HKAI-Sci/cra-benchmark-evaluator"
+authors:
+  - family-names: Wang
+    given-names: Yao
+    affiliation: "Hong Kong Institute of AI for Science (HKAI-sci), City University of Hong Kong; Department of Automation, Tsinghua University"
+  - family-names: Zhao
+    given-names: Bingkun
+    affiliation: "Hong Kong Institute of AI for Science (HKAI-sci), City University of Hong Kong"
+  - family-names: Yan
+    given-names: Jun
+    affiliation: "Hong Kong Institute of AI for Science (HKAI-sci), City University of Hong Kong"
+preferred-citation:
+  type: article
+  title: "Beyond Competence: On the Delegability of Expert Work to AI Agents — A Study in Clinical Research"
+  authors:
+    - family-names: Wang
+      given-names: Yao
+      affiliation: "Hong Kong Institute of AI for Science (HKAI-sci), City University of Hong Kong; Department of Automation, Tsinghua University"
+    - family-names: Zhao
+      given-names: Bingkun
+      affiliation: "Hong Kong Institute of AI for Science (HKAI-sci), City University of Hong Kong"
+    - family-names: Yan
+      given-names: Jun
+      affiliation: "Hong Kong Institute of AI for Science (HKAI-sci), City University of Hong Kong"
+  year: 2026
+  journal: "arXiv preprint"
+  notes: "arXiv identifier TBD"
