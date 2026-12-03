@@ -13,9 +13,12 @@ configs:
         path: data/cases.jsonl
 ---
 
-# CRA
+# Clinical Research Agent Benchmark
 
-CRA is a benchmark of **18 paper-based clinical research tasks**. It evaluates
+This descriptive title is temporary; the benchmark's final name is pending.
+Existing repository addresses and `cra-eval` commands remain valid.
+
+The benchmark contains **18 paper-based clinical research tasks**. It evaluates
 whether an agent can turn a published study's methods into a cohort and variables
 derived from **MIMIC-IV 3.1**, then recover the study's Table 1 characteristics.
 
@@ -151,7 +154,7 @@ for configuration, prompt variants, execution and integrity checks.
 ## Separate experiment evidence
 
 The optional [experiment logs](experiment_logs/README.md) support tracing the
-CRA paper's experimental trajectories to retained source artifacts. They cover
+associated paper's experimental trajectories to retained source artifacts. They cover
 18 studies × 9 conditions × 3 runs: **486 runs**, comprising 324 interaction
 event streams and 162 sets of CRA stage artifacts. They are not required to
 evaluate another agent and must not be exposed during its task.

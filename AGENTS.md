@@ -1,6 +1,8 @@
-# CRA benchmark toolkit
+# Clinical Research Agent Benchmark toolkit
 
 - Canonical repository: `BKZhao/cra-benchmark-evaluator`, default branch `main`.
+- The benchmark name is pending. Use the descriptive title above; retain existing
+  repository addresses, command/schema identifiers and historical method labels.
 - Owner: `src/cra_evaluator` prepares tasks and scores local CSV submissions.
 - `experiments/` owns campaign config, input preparation, process adapters and
   run provenance. `resources/experiments/` owns live prompts, domain references

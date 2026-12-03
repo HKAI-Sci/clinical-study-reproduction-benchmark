@@ -1,4 +1,4 @@
-# CRA benchmark 发布边界
+# Benchmark 发布边界
 
 Owner: `cra_evaluator` 负责任务准备与评分；Hugging Face 负责 18 个任务及评分标注。
 输入：冻结的 18 个 DOI、评分规范、Table 1 数值参考及已有确定性评分器。

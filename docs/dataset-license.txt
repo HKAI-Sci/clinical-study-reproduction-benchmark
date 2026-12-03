@@ -1,4 +1,4 @@
-CRA component terms
+Benchmark component terms
 
 Project-authored task instructions, output schemas, benchmark specifications
 and released experiment records

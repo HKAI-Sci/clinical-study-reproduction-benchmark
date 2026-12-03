@@ -1,6 +1,9 @@
-# CRA benchmark toolkit
+# Clinical Research Agent Benchmark
 
-Prepare one of the 18 tasks in the [CRA dataset](https://huggingface.co/datasets/bingkzhao/CRA),
+This descriptive title is temporary; the benchmark's final name is pending.
+Existing repository addresses and `cra-eval` commands remain valid.
+
+Prepare one of the 18 tasks in the [benchmark dataset](https://huggingface.co/datasets/bingkzhao/CRA),
 run an agent experiment, and score its patient-level cohort CSV.
 No model API or database is needed by the evaluator.
 The agent needs its own authorized MIMIC-IV access and retrieves the paper via DOI.

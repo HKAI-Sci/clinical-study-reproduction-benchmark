@@ -41,7 +41,7 @@ def output_schema(spec: dict) -> dict:
 
 
 def question(row: dict) -> str:
-    return f"""# CRA task: {row['case_id']}
+    return f"""# Benchmark task: {row['case_id']}
 
 Paper: {row['paper_title']}
 DOI: https://doi.org/{row['paper_doi']}

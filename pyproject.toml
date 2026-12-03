@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cra-evaluator"
 version = "0.2.0"
-description = "Run CRA benchmark campaigns and score agent-produced cohorts"
+description = "Run clinical research agent benchmark campaigns and score agent-produced cohorts"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 license = "Apache-2.0"
