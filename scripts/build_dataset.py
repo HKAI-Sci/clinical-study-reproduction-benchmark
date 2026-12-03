@@ -56,7 +56,9 @@ Write `outputs/final_cohort.csv`. Use the three identifier columns in
 the grouping key when grouping is enabled. A variable may serve both a Table 1
 row and a cohort demographic role. Emit all distinct keys. Continuous variables
 carry numeric values; categorical per-level variables are separate 0/1 columns.
-Use nonblank, unique `subject_id,hadm_id,stay_id` keys, one row per cohort member.
+Use unique `subject_id,hadm_id,stay_id` keys, one row per cohort member.
+`subject_id` is required on every row; `hadm_id` and `stay_id` may be blank
+where the study's unit of analysis does not define them.
 Leave unavailable measurements empty and explain the limitation; do not fabricate
 records or values.
 

@@ -57,3 +57,62 @@ def test_tampered_dataset_rejected(benchmark):
     target.write_text("wrong reference\n")
     with pytest.raises(ValueError, match="checksum"):
         load_cases(benchmark)
+
+
+def _blank_column(submission, column, rows=None):
+    lines = list(csv.reader(submission.open()))
+    index = lines[0].index(column)
+    for number, row in enumerate(lines[1:], start=1):
+        if rows is None or number in rows:
+            row[index] = ""
+    with submission.open("w", newline="") as handle:
+        csv.writer(handle).writerows(lines)
+
+
+def test_admission_level_submission_with_blank_stay_id_is_scored(benchmark, submission, tmp_path):
+    _blank_column(submission, "stay_id")
+    result = score(load_cases(benchmark)["synthetic"], submission, tmp_path / "admission")
+    assert result["total_score"] == 100
+    assert result["blank_key_counts"] == {"hadm_id": 0, "stay_id": 20}
+    report = json.loads((tmp_path / "admission/cohort_score.json").read_text())
+    assert report["blank_key_counts"] == {"hadm_id": 0, "stay_id": 20}
+
+
+def test_complete_keys_report_zero_blank_counts(benchmark, submission, tmp_path):
+    result = score(load_cases(benchmark)["synthetic"], submission, tmp_path / "complete")
+    assert result["blank_key_counts"] == {"hadm_id": 0, "stay_id": 0}
+    assert result["structure_errors"] == []
+
+
+def test_blank_subject_id_rejected(benchmark, submission, tmp_path):
+    _blank_column(submission, "subject_id", rows={3})
+    with pytest.raises(ValueError, match="blank subject_id"):
+        score(load_cases(benchmark)["synthetic"], submission, tmp_path / "blank-subject")
+
+
+def test_duplicate_keys_with_blank_stay_id_rejected(benchmark, submission, tmp_path):
+    _blank_column(submission, "stay_id")
+    with submission.open("a") as handle:
+        handle.write(submission.read_text().splitlines()[1] + "\n")
+    with pytest.raises(ValueError, match="duplicate"):
+        score(load_cases(benchmark)["synthetic"], submission, tmp_path / "duplicate-blank")
+
+
+def test_rows_differing_only_in_stay_id_are_distinct(benchmark, submission, tmp_path):
+    lines = list(csv.reader(submission.open()))
+    lines[2][:3] = [lines[1][0], lines[1][1], ""]
+    with submission.open("w", newline="") as handle:
+        csv.writer(handle).writerows(lines)
+    result = score(load_cases(benchmark)["synthetic"], submission, tmp_path / "distinct")
+    assert result["blank_key_counts"] == {"hadm_id": 0, "stay_id": 1}
+
+
+def test_missing_key_column_and_empty_submission_rejected(benchmark, submission, tmp_path):
+    case = load_cases(benchmark)["synthetic"]
+    header = submission.read_text().splitlines()[0]
+    submission.write_text(header + "\n")
+    with pytest.raises(ValueError, match="empty"):
+        score(case, submission, tmp_path / "empty")
+    submission.write_text("subject_id,hadm_id,age\n1,2,50\n")
+    with pytest.raises(ValueError, match="missing key columns: stay_id"):
+        score(case, submission, tmp_path / "missing")

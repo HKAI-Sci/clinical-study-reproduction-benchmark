@@ -35,8 +35,10 @@ Submission
 - Produce `outputs/final_cohort.csv`: one row per paper-defined cohort member.
 - Use the schema's `key_columns` and every required `variables[].variable_key`,
   plus `grouping.variable_key` when applicable. Use exact column names.
-- Identifier tuples must be nonblank and unique. Use separate numeric 0/1 columns
-  for the per-category indicators in the schema; continuous values are numeric.
+- Identifier tuples must be unique. `subject_id` is required on every row;
+  `hadm_id` and `stay_id` may be blank where the study's unit of analysis does not
+  define them. Use separate numeric 0/1 columns for the per-category indicators
+  in the schema; continuous values are numeric.
 - Leave genuinely unavailable measurements empty and explain them in run_notes.
   Do not fabricate values or identifiers to satisfy a check.
 - Preserve SQL, Python, logs and intermediate tables. Write the cohort selection,

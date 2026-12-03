@@ -4,7 +4,12 @@ Owner: the deterministic `cra_evaluator.engine` implementation. Input: one task'
 scoring annotations and an agent-produced cohort CSV. Output: `cohort_score.json`
 and per-variable comparisons. No model API or LLM judge participates.
 
-The CSV requires nonblank, unique `subject_id,hadm_id,stay_id` keys. Variables use
+The CSV requires unique `subject_id,hadm_id,stay_id` keys. `subject_id` is required
+on every row; `hadm_id` and `stay_id` may be blank where the study's unit of
+analysis does not define them. Uniqueness applies to the full key tuple, a blank
+cell counting as empty. The report's `blank_key_counts` gives the number of rows
+with a blank `hadm_id` or `stay_id`, and `structure_errors` notes that blank keys
+are present; neither changes the score. Variables use
 the names and encoding in the prepared `agent_inputs/output_schema.json`.
 The scorer recomputes statistics from the submitted rows. It cannot establish
 that those rows came from authorized database queries; retain the agent's SQL and

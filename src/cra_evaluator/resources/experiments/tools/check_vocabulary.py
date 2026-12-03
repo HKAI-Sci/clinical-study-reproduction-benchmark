@@ -27,8 +27,9 @@ def check(workspace: Path) -> dict:
             if None in row or any(value is None for value in row.values()):
                 raise ValueError(f"Malformed CSV row at line {number}")
             identity = tuple(row[key].strip() for key in keys)
-            if not all(identity) or identity in seen:
-                raise ValueError(f"Blank or duplicate identifier tuple at line {number}")
+            # hadm_id/stay_id may be blank where the study's unit does not define them.
+            if not identity[0] or identity in seen:
+                raise ValueError(f"Blank {keys[0]} or duplicate identifier tuple at line {number}")
             seen.add(identity)
             for key in indicators:
                 if row[key].strip() and row[key].strip() not in {"0", "1", "0.0", "1.0"}:

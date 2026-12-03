@@ -54,6 +54,7 @@ def main() -> None:
             full = score(cases[args.case], args.submission, args.output)
             result = {"case_id": full["case_id"], "total_score": full["total_score"],
                       "stage1_blocks_credit": full["metrics"]["failed_stage1_counts_stage2_as_zero"],
+                      "blank_key_counts": full["blank_key_counts"],
                       "report": str(args.output.resolve() / "cohort_score.json")}
         else:
             result = run_selftest(cases, args.output)

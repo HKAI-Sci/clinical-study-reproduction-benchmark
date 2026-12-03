@@ -46,10 +46,13 @@ reference, but does not sandbox your agent: enforce isolation in your runner.
 The evaluator runs locally; submissions and reports can contain patient data and
 should remain in your authorized environment.
 
-Each CSV row is a cohort member with nonblank, unique
-`subject_id,hadm_id,stay_id` keys and the case's required variable columns. Missing
-measurements remain empty, never fabricated. The report is `cohort_score.json`:
-`total_score` is 0–100, the Table 1 feature F1 after the Stage 1 cohort gate.
+Each CSV row is a cohort member with unique `subject_id,hadm_id,stay_id` keys
+and the case's required variable columns. `subject_id` is required on every row;
+`hadm_id` and `stay_id` may be blank where the study's unit of analysis does not
+define them. Missing measurements remain empty, never fabricated. The report is
+`cohort_score.json`: `total_score` is 0–100, the Table 1 feature F1 after the
+Stage 1 cohort gate; `blank_key_counts` reports the rows with a blank `hadm_id`
+or `stay_id`.
 Details are in [the scoring contract](docs/scoring.md).
 
 ## Check the installation

@@ -11,6 +11,7 @@ from .engine.alignment import align_cohort_variables
 from .engine.scoring import score_submission
 
 KEY_COLUMNS = ("subject_id", "hadm_id", "stay_id")
+OPTIONAL_KEY_COLUMNS = ("hadm_id", "stay_id")
 
 
 def fresh_directory(path: Path, dataset_root: Path) -> Path:
@@ -36,7 +37,14 @@ def prepare(case: Case, workspace: Path) -> Path:
     return workspace
 
 
-def check_submission(path: Path) -> None:
+def check_submission(path: Path) -> dict[str, int]:
+    """Reject malformed, empty or duplicate-key submissions; count blank optional keys.
+
+    As in the scorer the paper used, ``hadm_id`` and ``stay_id`` may be blank where
+    the study's unit of analysis does not define them (e.g. admission-level cohorts
+    have no ICU stay). ``subject_id`` is required on every row. Duplicates are
+    judged on the full key tuple, with a blank cell as the empty string.
+    """
     with path.open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
         columns = reader.fieldnames or []
@@ -46,22 +54,27 @@ def check_submission(path: Path) -> None:
         if missing:
             raise ValueError("Submission is missing key columns: " + ", ".join(sorted(missing)))
         seen = set()
+        blank = dict.fromkeys(OPTIONAL_KEY_COLUMNS, 0)
         for row in reader:
             if None in row or any(value is None for value in row.values()):
                 raise ValueError("Submission contains a malformed CSV row")
             key = tuple(row[name].strip() for name in KEY_COLUMNS)
-            if not all(key):
-                raise ValueError("Submission has blank patient key values")
+            if not key[0]:
+                raise ValueError("Submission has blank subject_id values")
+            for name, value in zip(KEY_COLUMNS, key):
+                if name in blank and not value:
+                    blank[name] += 1
             if key in seen:
                 raise ValueError("Submission contains duplicate patient key rows")
             seen.add(key)
         if not seen:
             raise ValueError("Submission is empty")
+    return blank
 
 
 def score(case: Case, submission: Path, output: Path) -> dict:
     submission = submission.resolve()
-    check_submission(submission)
+    blank_key_counts = check_submission(submission)
     output = fresh_directory(output, case.root)
     aligned = output / "alignment"
     alignment = align_cohort_variables(
@@ -71,7 +84,14 @@ def score(case: Case, submission: Path, output: Path) -> dict:
     errors = alignment["summary"]["blocking_errors"]
     if errors:
         raise ValueError("Submission alignment failed: " + "; ".join(errors))
-    return score_submission(
+    report = score_submission(
         case.directory, aligned / "aligned_cohort.csv", output, case.case_id,
         alignment_artifact_path=aligned / "cohort_variable_alignment.json",
     )
+    # The engine records "blank key value present" in structure_errors without
+    # counting; the counts are added beside it. Scoring does not depend on them.
+    report["blank_key_counts"] = blank_key_counts
+    (output / "cohort_score.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+    )
+    return report

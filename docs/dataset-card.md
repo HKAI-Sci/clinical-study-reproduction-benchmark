@@ -92,8 +92,9 @@ python3.12 -m venv .venv
 
 Run your agent in the prepared workspace. Follow its `question.md` and
 `agent_inputs/output_schema.json`. Each CSV row represents a cohort member, with
-nonblank, unique `subject_id,hadm_id,stay_id` keys and the declared variable and
-grouping columns. Continuous values are numeric; categorical per-level variables
+unique `subject_id,hadm_id,stay_id` keys and the declared variable and grouping
+columns. `subject_id` is required on every row; `hadm_id` and `stay_id` may be
+blank where the study's unit of analysis does not define them. Continuous values are numeric; categorical per-level variables
 use 0/1 indicators. Leave unavailable measurements empty rather than fabricating
 records or values.
 
