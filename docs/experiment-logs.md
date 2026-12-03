@@ -60,10 +60,6 @@ next to `arm_id` and `system`.
 | `opus_context` | + Context | Opus-4.8 | Claude Agent SDK | `Opus48-Context` | 54 | Interaction events | [Download](archives/opus_context.tar.gz) |
 | `opus_cra` | + Context + Procedure | Opus-4.8 | Staged runtime on the Claude Agent SDK | `CRA-Opus48` | 54 | Stage artifacts | [Download](archives/opus_cra.tar.gz) |
 
-In the evaluator's campaign configurations, the arm field `condition` selects
-the configuration: `general` is General, `context` is + Context and `cra` is
-+ Context + Procedure.
-
 This directory has its own `SHA256SUMS`. Check the downloaded appendix with
 `sha256sum -c SHA256SUMS` from this directory. The evaluator repository also provides
 [`scripts/verify_experiment_logs.py`](https://github.com/HKAI-Sci/cra-benchmark-evaluator/blob/main/scripts/verify_experiment_logs.py)

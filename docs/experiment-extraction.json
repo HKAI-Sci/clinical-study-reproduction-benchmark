@@ -54,12 +54,6 @@
       "destination": "src/cra_evaluator/resources/experiments/knowledge/mimic-data-build-grounding/references/mimic-code-handbook.md",
       "destination_sha256": "e2932fc22705515a3e75fa6086f655dd573a3cebb193504f806832cd060be650",
       "change": "byte-preserved domain reference"
-    },
-    {
-      "source": "configs/benchmark/framing_phrases.txt",
-      "source_sha256": "e23d5a978241c400bf74d8035ebddba9d086a82fa2e37126ff444830828e204a",
-      "destination": "src/cra_evaluator/resources/experiments/prompts/count_policy.md",
-      "change": "Markdown bullets; identifier policy adapted to standalone submission contract"
     }
   ],
   "behavior_sources": [
@@ -83,14 +77,6 @@
       "path": "src/mimic_agent/data_builder/staged/agents.py",
       "sha256": "ea0b9138b4cb645345da616cacb3893c5ac0f34558c69c40102ff3081e9975c2"
     }
-  ],
-  "adaptations": [
-    "DOI retrieval replaces pre-parsed paper bundles; output_schema.json replaces private table specifications.",
-    "General and Context share a prompt; Context copies domain references. Official mimic-code is an optional operator-supplied snapshot.",
-    "Prompt paraphrases preserve intent, not byte-identical historical templates. Exact recorded prompts remain in the separate HF experiment evidence appendix.",
-    "The CRA adapter invokes a separately installed engine; it does not implement or substitute the historical three-stage algorithm.",
-    "Scoring runs after agent completion; no historical scores or scorer-only numeric annotations are copied to workspaces.",
-    "Model IDs, commands, repetitions, prompt variants and wall-clock budgets are configurable."
   ],
   "historical_prompt_snapshots": [
     {
