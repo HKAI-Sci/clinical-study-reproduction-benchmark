@@ -32,8 +32,8 @@ No new three-stage algorithm or full research-project migration is introduced.
 - [x] Score only after execution; preserve an immutable submission copy. Include
   failures as zero in the denominator. Resume never overwrites terminal runs and
   rejects a changed config, dataset or toolkit.
-- [x] Add an all-case batch example and concise instructions. Keep HF data card
-  minimal and retain the separate evidence appendix.
+- [x] Add an all-case batch example and usage instructions. Document dataset
+  contents, execution and scoring in the HF data card; retain the separate evidence appendix.
 - [x] Run the suite, installed CLI, all-18-case dry run and scorer selftest. Check
   packaged assets, source attribution, unchanged scoring engine and release diff.
 
