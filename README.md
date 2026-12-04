@@ -15,7 +15,7 @@ it does not name the benchmark.
 
 - Code (this repository): <https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark>
 - Dataset: <https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark>
-- Paper: arXiv identifier TBD (see [Citation](#citation))
+- Paper: <https://arxiv.org/abs/2612.05529>
 
 [dataset]: https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark
 
@@ -153,7 +153,7 @@ The log arm ids name the archives and run keys of the dataset's
 
 ## Citation
 
-If you use the benchmark, please cite the paper (arXiv identifier TBD):
+If you use the benchmark, please cite the paper:
 
 ```bibtex
 @misc{wang2026beyondcompetence,
@@ -162,8 +162,9 @@ If you use the benchmark, please cite the paper (arXiv identifier TBD):
   author        = {Wang, Yao and Zhao, Bingkun and Yan, Jun},
   year          = {2026},
   archivePrefix = {arXiv},
-  eprint        = {TBD},
-  note          = {arXiv identifier TBD}
+  eprint        = {2612.05529},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.05529}
 }
 ```
 

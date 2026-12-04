@@ -28,5 +28,10 @@ preferred-citation:
       given-names: Jun
       affiliation: "Hong Kong Institute of AI for Science (HKAI-sci), City University of Hong Kong"
   year: 2026
+  month: 12
   journal: "arXiv preprint"
-  notes: "arXiv identifier TBD"
+  url: "https://arxiv.org/abs/2612.05529"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.05529"
+      description: "arXiv identifier"
